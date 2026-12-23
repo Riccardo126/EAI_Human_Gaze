@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PRS09 — Bilingual Eye-Tracking Experiment Runner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #1c1f24;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .screen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .screen.active { display: flex; }
+
+    .card {
+      background: #252932;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 28px 32px;
+      width: 100%;
+      max-width: 640px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    h2 { font-size: 18px; margin-bottom: 12px; }
+    p.sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; line-height: 1.5; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      background: #171a20;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #f8fafc;
+      font-size: 13px;
+    }
+    .field { margin-bottom: 14px; }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    button:hover { background: #3b82f6; }
+    button.secondary {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+    }
+    button.secondary:hover { background: rgba(255,255,255,0.14); }
+
+    /* Fixation cross */
+    .fixation {
+      font-size: 56px;
+      font-weight: 300;
+      color: #f8fafc;
+      user-select: none;
+    }
+
+    /* Stimulus screen (neutral uniform background) */
+    #screen-stim {
+      background: #808080;
+      padding: 0;
+    }
+    #stim-img {
+      max-height: 92vh;
+      max-width: 92vw;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+      display: block;
+    }
+
+    /* Comprehension question options */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .option-btn {
+      text-align: left;
+      background: #171a20;
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #f1f5f9;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .option-btn:hover {
+      background: #1e293b;
+      border-color: #3b82f6;
+    }
+
+    .progress {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .note {
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+    table.summary {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin: 14px 0;
+    }
+    table.summary th, table.summary td {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.summary th { color: #94a3b8; }
+
+    /* Camera setup check panel */
+    .cam-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d1015;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      margin: 12px 0;
+    }
+    #cam-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+      display: block;
+    }
+    .cam-guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .cam-oval {
+      width: 34%;
+      height: 70%;
+      border: 2px dashed rgba(96, 165, 250, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.25);
+    }
+    .cam-eye-line {
+      position: absolute;
+      top: 42%;
+      left: 36%;
+      right: 36%;
+      border-top: 1px solid rgba(52, 211, 153, 0.75);
+    }
+    .cam-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .cam-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+      background: rgba(148,163,184,0.18);
+      color: #cbd5e1;
+    }
+    .cam-pill.ok { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .cam-pill.err { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .cam-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. INTAKE & COUNTERBALANCING FORM -->
+  <section id="screen-intake" class="screen active">
+    <div class="card">
+      <h1>PRS09 — Eye-Tracking Study</h1>
+      <p class="sub">
+        Counterbalanced bilingual experiment (Italian &amp; English). Each participant sees all 8 ads
+        <strong>once only</strong>, balanced across languages and layouts via 4-participant Latin-square rotation.
+      </p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="pid">Participant ID (e.g., P01, P02...)</label>
+          <input id="pid" value="P01" required>
+        </div>
+        <div class="field">
+          <label for="group">Rotation Group (auto from ID, or override)</label>
+          <select id="group">
+            <option value="0">Group 0 (EN first)</option>
+            <option value="1">Group 1 (IT first)</option>
+            <option value="2">Group 2 (EN first)</option>
+            <option value="3">Group 3 (IT first)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="native-lang">Native Language</label>
+          <select id="native-lang">
+            <option value="it">Italian</option>
+            <option value="en">English</option>
+            <option value="both">Bilingual from birth</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vision">Vision Correction</label>
+          <select id="vision">
+            <option value="normal">Normal</option>
+            <option value="glasses">Glasses</option>
+            <option value="contacts">Contacts</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="en-prof">English Reading Proficiency (1=Low, 7=Fluent)</label>
+          <input id="en-prof" type="number" min="1" max="7" value="6">
+        </div>
+        <div class="field">
+          <label for="it-prof">Italian Reading Proficiency (1=Low, 7=Fluent)</label>
+          <input id="it-prof" type="number" min="1" max="7" value="7">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="exposure-ms">Exposure Time per Ad (ms)</label>
+          <input id="exposure-ms" type="number" min="1000" max="30000" step="500" value="6000">
+        </div>
+        <div class="field">
+          <label for="fix-ms">Fixation Cross Duration (ms)</label>
+          <input id="fix-ms" type="number" min="300" max="5000" step="100" value="1000">
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Eye-tracker sync tip:</strong> Start your eye-tracker recording before clicking <em>Begin</em>.
+        This runner records exact epoch timestamps (<code>Date.now()</code>), monotonic timing (<code>performance.now()</code>),
+        and each image's rendered screen rectangle (<code>stim_rect</code>) so <code>scripts/analyze_gaze.py</code> maps fixations directly to AOIs.
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-to-camera">Camera Setup Check</button>
+        <button class="secondary" id="btn-to-instructions">Skip to Instructions</button>
+        <button class="secondary" id="btn-fullscreen">Toggle Fullscreen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b. CAMERA / VIDEO SETUP CHECK -->
+  <section id="screen-camera" class="screen">
+    <div class="card" style="max-width:720px;">
+      <h2>Eye-Tracking Camera Setup</h2>
+      <p class="sub">
+        Check that the video feed is clear, well-lit, and centered before starting. Align your eyes near the green horizontal line inside the oval.
+      </p>
+
+      <div class="cam-status-row">
+        <span class="cam-pill" id="cam-status"><span class="cam-dot"></span><span id="cam-status-text">Idle</span></span>
+        <span id="cam-info" style="color:#94a3b8;font-family:ui-monospace,Menlo,monospace;">—</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="cam-select">Camera Device</label>
+          <select id="cam-select"><option value="">Default camera</option></select>
+        </div>
+        <div class="field">
+          <label for="cam-preset">Resolution / FPS Preset</label>
+          <select id="cam-preset">
+            <option value="auto" selected>Auto (Browser default)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cam-wrap">
+        <video id="cam-video" autoplay playsinline muted></video>
+        <div class="cam-guide" id="cam-guide">
+          <div class="cam-oval"></div>
+          <div class="cam-eye-line"></div>
+        </div>
+      </div>
+
+      <div id="cam-error" class="note" style="display:none;border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.12);color:#fecaca;"></div>
+
+      <div class="btn-row">
+        <button id="btn-cam-start">Start / Refresh Video</button>
+        <button class="secondary" id="btn-cam-guide">Toggle Guide</button>
+        <button class="secondary" id="btn-cam-mirror">Mirror Feed</button>
+        <button id="btn-cam-next" style="background:#059669;">Looks Good &rarr; Instructions</button>
+        <button class="secondary" id="btn-cam-back">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INSTRUCTIONS -->
+  <section id="screen-instructions" class="screen">
+    <div class="card">
+      <h2>Instructions</h2>
+      <p class="sub" style="color:#e2e8f0;font-size:14px;">
+        You will see <strong>8 magazine advertisements</strong>, one at a time, in either <strong>English</strong> or <strong>Italian</strong>.
+      </p>
+      <ul style="margin:0 0 18px 20px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">
+        <li>Before each ad, look at the center cross (<strong>+</strong>).</li>
+        <li>View each ad naturally — it will remain on screen for <strong id="instr-sec">6</strong> seconds.</li>
+        <li>After each ad, answer one short multiple-choice question about what you saw.</li>
+        <li>Try to keep your head steady during the viewing phase.</li>
+      </ul>
+      <div id="plan-preview" class="note"></div>
+      <div class="btn-row">
+        <button id="btn-begin">Begin Experiment</button>
+        <button class="secondary" id="btn-back-intake">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FIXATION CROSS -->
+  <section id="screen-fix" class="screen">
+    <div class="fixation">+</div>
+  </section>
+
+  <!-- 4. STIMULUS -->
+  <section id="screen-stim" class="screen">
+    <img id="stim-img" src="" alt="Advertisement stimulus">
+  </section>
+
+  <!-- 5. COMPREHENSION QUESTION -->
+  <section id="screen-q" class="screen">
+    <div class="card">
+      <div class="progress" id="q-progress">Trial 1 / 8</div>
+      <h2 id="q-text">Question text</h2>
+      <div class="option-list" id="q-options"></div>
+    </div>
+  </section>
+
+  <!-- 6. DONE / EXPORT -->
+  <section id="screen-done" class="screen">
+    <div class="card">
+      <h1>Session Complete</h1>
+      <p class="sub" id="done-summary">Thank you for participating!</p>
+      <table class="summary">
+        <thead>
+          <tr><th>#</th><th>Ad</th><th>Lang</th><th>Layout</th><th>Answer</th><th>Stim ms</th></tr>
+        </thead>
+        <tbody id="done-tbody"></tbody>
+      </table>
+      <div class="btn-row">
+        <button id="btn-dl-json">Download Session JSON</button>
+        <button class="secondary" id="btn-dl-csv">Download Trial Log CSV</button>
+        <button class="secondary" id="btn-restart">New Participant</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="questions.js"></script>
+  <script>
+    const ADS = ["ad_025", "ad_072", "ad_220", "ad_395", "ad_550", "ad_1220", "ad_2200", "ad_2800"];
+    const CONDITIONS = [
+      { lang: "en", layout: "matched" },
+      { lang: "it", layout: "matched" },
+      { lang: "en", layout: "alt" },
+      { lang: "it", layout: "alt" }
+    ];
+
+    let session = null;
+    let trials = [];
+    let currentIdx = 0;
+
+    function show(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function autoGroupFromPid(pid) {
+      const m = pid.match(/(\d+)/);
+      if (!m) return 0;
+      return (parseInt(m[1], 10) - 1 + 4000) % 4;
+    }
+
+    document.getElementById("pid").addEventListener("input", (e) => {
+      document.getElementById("group").value = String(autoGroupFromPid(e.target.value));
+    });
+
+    document.getElementById("btn-fullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // --- Camera / Video Setup Check ---
+    const ALL_PRESETS = [
+      { value: "1920x1080x60", w: 1920, h: 1080, fps: 60, label: "1920×1080 @ 60 fps (Full HD Fast)" },
+      { value: "1920x1080x30", w: 1920, h: 1080, fps: 30, label: "1920×1080 @ 30 fps (Full HD)" },
+      { value: "1280x720x60",  w: 1280, h: 720,  fps: 60, label: "1280×720 @ 60 fps (HD Fast)" },
+      { value: "1280x720x30",  w: 1280, h: 720,  fps: 30, label: "1280×720 @ 30 fps (HD)" },
+      { value: "640x480x60",   w: 640,  h: 480,  fps: 60, label: "640×480 @ 60 fps (Fastest)" },
+      { value: "640x480x30",   w: 640,  h: 480,  fps: 30, label: "640×480 @ 30 fps (Balanced)" },
+    ];
+    let camStream = null;
+    let camMirrored = true;
+    let fpsTimer = null;
+    let lastCapDeviceId = null;
+
+    function updateSupportedPresets(track, selectedValue) {
+      const sel = document.getElementById("cam-preset");
+      const caps = (track && track.getCapabilities) ? track.getCapabilities() : null;
+      const maxW = caps && caps.width ? caps.width.max : Infinity;
+      const maxH = caps && caps.height ? caps.height.max : Infinity;
+      const maxFps = caps && caps.frameRate ? caps.frameRate.max : Infinity;
+      const minW = caps && caps.width ? (caps.width.min || 0) : 0;
+      const minH = caps && caps.height ? (caps.height.min || 0) : 0;
+
+      // Filter strictly to presets within the camera's reported capabilities
+      const supported = ALL_PRESETS.filter(p =>
+        p.w <= maxW && p.h <= maxH && p.w >= minW && p.h >= minH && p.fps <= (maxFps + 0.5)
+      );
+
+      sel.innerHTML = "";
+      supported.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.value;
+        opt.textContent = p.label;
+        sel.appendChild(opt);
+      });
+      const autoOpt = document.createElement("option");
+      autoOpt.value = "auto";
+      autoOpt.textContent = "Auto (Browser default)";
+      sel.appendChild(autoOpt);
+
+      if (selectedValue && [...sel.options].some(o => o.value === selectedValue)) {
+        sel.value = selectedValue;
+      } else {
+        sel.value = supported.length ? supported[0].value : "auto";
+      }
+    }
+
+    function setCamStatus(state, text) {
+      const pill = document.getElementById("cam-status");
+      pill.classList.remove("ok", "err");
+      if (state === "ok") pill.classList.add("ok");
+      if (state === "err") pill.classList.add("err");
+      document.getElementById("cam-status-text").textContent = text;
+    }
+
+    function stopCamera() {
+      if (fpsTimer) { clearInterval(fpsTimer); fpsTimer = null; }
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+      }
+      const v = document.getElementById("cam-video");
+      if (v) v.srcObject = null;
+    }
+
+    async function populateCameraList() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const cams = devices.filter(d => d.kind === "videoinput");
+      const sel = document.getElementById("cam-select");
+      const prev = sel.value;
+      sel.innerHTML = "";
+      if (cams.length === 0) {
+        sel.innerHTML = '<option value="">No cameras detected</option>';
+        return;
+      }
+      cams.forEach((c, idx) => {
+        const opt = document.createElement("option");
+        opt.value = c.deviceId;
+        opt.textContent = c.label || `Camera ${idx + 1}`;
+        sel.appendChild(opt);
+      });
+      if (prev && cams.some(c => c.deviceId === prev)) sel.value = prev;
+    }
+
+    async function startCamera() {
+      const errBox = document.getElementById("cam-error");
+      errBox.style.display = "none";
+      stopCamera();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setCamStatus("err", "Unavailable");
+        errBox.style.display = "block";
+        errBox.textContent = "Webcam API requires HTTPS or localhost. Start a local server (e.g. python -m http.server) and open http://localhost:8000/experiment/runner.html.";
+        return;
+      }
+
+      const deviceId = document.getElementById("cam-select").value;
+      const preset = document.getElementById("cam-preset").value;
+      const videoConstraints = deviceId ? { deviceId: { exact: deviceId } } : { facingMode: "user" };
+      if (preset !== "auto") {
+        const [pw, ph, pfps] = preset.split("x").map(Number);
+        videoConstraints.width = { ideal: pw };
+        videoConstraints.height = { ideal: ph };
+        videoConstraints.frameRate = { ideal: pfps, min: Math.min(15, pfps) };
+      }
+      const constraints = { video: videoConstraints, audio: false };
+
+      setCamStatus("", "Connecting...");
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia(constraints);
+        const video = document.getElementById("cam-video");
+        video.srcObject = camStream;
+        await video.play();
+        await populateCameraList();
+
+        const track = camStream.getVideoTracks()[0];
+        const settings = track.getSettings ? track.getSettings() : {};
+        const activeDevId = settings.deviceId || document.getElementById("cam-select").value;
+        if (activeDevId !== lastCapDeviceId) {
+          lastCapDeviceId = activeDevId;
+          updateSupportedPresets(track, preset);
+        }
+        setCamStatus("ok", "Camera Ready");
+        const baseInfo = `${settings.width || video.videoWidth}×${settings.height || video.videoHeight}`;
+        const fpsStr = settings.frameRate ? ` @ ${Math.round(settings.frameRate)} fps` : "";
+        document.getElementById("cam-info").textContent = `${baseInfo}${fpsStr}`;
+
+        // Live frame-drop/resolution refresh every 1s
+        let lastFrames = video.getVideoPlaybackQuality ? video.getVideoPlaybackQuality().totalVideoFrames : null;
+        if (lastFrames !== null) {
+          fpsTimer = setInterval(() => {
+            if (!camStream || !video.getVideoPlaybackQuality) return;
+            const nowFrames = video.getVideoPlaybackQuality().totalVideoFrames;
+            const fps = Math.max(0, nowFrames - lastFrames);
+            lastFrames = nowFrames;
+            document.getElementById("cam-info").textContent =
+              `${video.videoWidth}×${video.videoHeight} @ ${fps} fps`;
+          }, 1000);
+        }
+      } catch (err) {
+        setCamStatus("err", "Camera Error");
+        errBox.style.display = "block";
+        errBox.textContent = `Could not start camera: ${err.name} — ${err.message}. Check browser permissions and make sure no other app is locking the webcam.`;
+      }
+    }
+
+    document.getElementById("btn-to-camera").addEventListener("click", () => {
+      show("screen-camera");
+      startCamera();
+    });
+    document.getElementById("btn-cam-start").addEventListener("click", startCamera);
+    document.getElementById("cam-select").addEventListener("change", startCamera);
+    document.getElementById("cam-preset").addEventListener("change", startCamera);
+    document.getElementById("btn-cam-guide").addEventListener("click", () => {
+      const g = document.getElementById("cam-guide");
+      g.style.display = g.style.display === "none" ? "flex" : "none";
+    });
+    document.getElementById("btn-cam-mirror").addEventListener("click", () => {
+      camMirrored = !camMirrored;
+      document.getElementById("cam-video").style.transform = camMirrored ? "scaleX(-1)" : "none";
+    });
+    document.getElementById("btn-cam-back").addEventListener("click", () => {
+      stopCamera();
+      show("screen-intake");
+    });
+    document.getElementById("btn-cam-next").addEventListener("click", () => {
+      stopCamera();
+      document.getElementById("btn-to-instructions").click();
+    });
+
+    // Build a counterbalanced trial list for a given rotation group (0..3).
+    // Each participant sees 4 EN + 4 IT (2 matched + 2 alt per language),
+    // and every ad rotates through all 4 conditions across every 4 participants.
+    function buildTrials(group) {
+      const list = ADS.map((ad_id, i) => {
+        const condIdx = (i + group) % 4;
+        return { ad_id, ...CONDITIONS[condIdx] };
+      });
+      // Group by language block and balance EN-first (even groups) vs IT-first (odd groups)
+      const firstLang = group % 2 === 0 ? "en" : "it";
+      const secondLang = firstLang === "en" ? "it" : "en";
+      const block1 = list.filter(t => t.lang === firstLang);
+      const block2 = list.filter(t => t.lang === secondLang);
+      // Deterministic shuffle within each block based on group so order varies smoothly
+      const rot = (arr, k) => arr.slice(k % arr.length).concat(arr.slice(0, k % arr.length));
+      return rot(block1, group).concat(rot(block2, group + 1));
+    }
+
+    document.getElementById("btn-to-instructions").addEventListener("click", () => {
+      const pid = document.getElementById("pid").value.trim() || "P01";
+      const group = parseInt(document.getElementById("group").value, 10);
+      const exposureMs = parseInt(document.getElementById("exposure-ms").value, 10) || 6000;
+      const fixMs = parseInt(document.getElementById("fix-ms").value, 10) || 1000;
+
+      trials = buildTrials(group);
+      document.getElementById("instr-sec").textContent = (exposureMs / 1000).toFixed(1).replace(/\.0$/, "");
+      document.getElementById("plan-preview").innerHTML =
+        `<strong>Experimenter check (${pid}, Group ${group}):</strong> ` +
+        trials.map(t => `<code>${t.ad_id.replace("ad_","#")}:${t.lang.toUpperCase()}-${t.layout[0]}</code>`).join(" · ");
+
+      session = {
+        participant_id: pid,
+        rotation_group: group,
+        native_language: document.getElementById("native-lang").value,
+        vision_correction: document.getElementById("vision").value,
+        english_proficiency: parseInt(document.getElementById("en-prof").value, 10),
+        italian_proficiency: parseInt(document.getElementById("it-prof").value, 10),
+        exposure_ms: exposureMs,
+        fixation_ms: fixMs,
+        viewport: { width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio },
+        session_start_iso: new Date().toISOString(),
+        trials: []
+      };
+      show("screen-instructions");
+    });
+
+    document.getElementById("btn-back-intake").addEventListener("click", () => show("screen-intake"));
+
+    document.getElementById("btn-begin").addEventListener("click", () => {
+      currentIdx = 0;
+      runNextTrial();
+    });
+
+    function runNextTrial() {
+      if (currentIdx >= trials.length) {
+        finishSession();
+        return;
+      }
+      const t = trials[currentIdx];
+      const imgEl = document.getElementById("stim-img");
+      const src = `../stimuli/png/${t.ad_id}_${t.lang}_${t.layout}.png`;
+
+      // Preload image during fixation cross
+      imgEl.src = src;
+      show("screen-fix");
+      const fixStartEpoch = Date.now();
+      const fixStartPerf = performance.now();
+
+      setTimeout(() => {
+        show("screen-stim");
+        requestAnimationFrame(() => {
+          const onsetEpoch = Date.now();
+          const onsetPerf = performance.now();
+          const rect = imgEl.getBoundingClientRect();
+          const stimRect = {
+            x: +rect.left.toFixed(1),
+            y: +rect.top.toFixed(1),
+            w: +rect.width.toFixed(1),
+            h: +rect.height.toFixed(1)
+          };
+
+          setTimeout(() => {
+            const offsetEpoch = Date.now();
+            const offsetPerf = performance.now();
+            showQuestion(t, {
+              trial_index: currentIdx + 1,
+              ad_id: t.ad_id,
+              language: t.lang,
+              layout: t.layout,
+              stimulus_file: src,
+              fix_start_epoch_ms: fixStartEpoch,
+              stim_onset_epoch_ms: onsetEpoch,
+              stim_offset_epoch_ms: offsetEpoch,
+              fix_duration_actual_ms: +(onsetPerf - fixStartPerf).toFixed(1),
+              stim_duration_actual_ms: +(offsetPerf - onsetPerf).toFixed(1),
+              stim_rect_px: stimRect
+            });
+          }, session.exposure_ms);
+        });
+      }, session.fixation_ms);
+    }
+
+    function showQuestion(t, rec) {
+      const qObj = window.AD_QUESTIONS[t.ad_id][t.lang];
+      document.getElementById("q-progress").textContent =
+        `Trial ${currentIdx + 1} / ${trials.length} — ${t.lang.toUpperCase()}`;
+      document.getElementById("q-text").textContent = qObj.q;
+
+      const list = document.getElementById("q-options");
+      list.innerHTML = "";
+      const qOnset = performance.now();
+
+      qObj.options.forEach((opt, oi) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          rec.question_text = qObj.q;
+          rec.response_index = oi;
+          rec.response_text = opt;
+          rec.correct_index = qObj.answer;
+          rec.comprehension_correct = (oi === qObj.answer);
+          rec.response_rt_ms = +(performance.now() - qOnset).toFixed(1);
+          session.trials.push(rec);
+          currentIdx += 1;
+          runNextTrial();
+        });
+        list.appendChild(btn);
+      });
+      show("screen-q");
+    }
+
+    function finishSession() {
+      session.session_end_iso = new Date().toISOString();
+      const correct = session.trials.filter(t => t.comprehension_correct).length;
+      document.getElementById("done-summary").textContent =
+        `Participant ${session.participant_id} (Group ${session.rotation_group}) — Comprehension: ${correct}/${session.trials.length} correct.`;
+
+      document.getElementById("done-tbody").innerHTML = session.trials.map(t => `
+        <tr>
+          <td>${t.trial_index}</td>
+          <td>${t.ad_id}</td>
+          <td>${t.language.toUpperCase()}</td>
+          <td>${t.layout}</td>
+          <td>${t.comprehension_correct ? "✓" : "✗"}</td>
+          <td>${t.stim_duration_actual_ms}</td>
+        </tr>`).join("");
+
+      show("screen-done");
+    }
+
+    function download(name, text, type) {
+      const blob = new Blob([text], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("btn-dl-json").addEventListener("click", () => {
+      download(`${session.participant_id}_g${session.rotation_group}_session.json`,
+               JSON.stringify(session, null, 2), "application/json");
+    });
+
+    document.getElementById("btn-dl-csv").addEventListener("click", () => {
+      const cols = [
+        "participant_id", "rotation_group", "trial_index", "ad_id", "language", "layout",
+        "stim_onset_epoch_ms", "stim_offset_epoch_ms", "stim_duration_actual_ms",
+        "stim_x", "stim_y", "stim_w", "stim_h", "comprehension_correct", "response_rt_ms"
+      ];
+      const rows = [cols.join(",")];
+      session.trials.forEach(t => {
+        rows.push([
+          session.participant_id, session.rotation_group, t.trial_index, t.ad_id, t.language, t.layout,
+          t.stim_onset_epoch_ms, t.stim_offset_epoch_ms, t.stim_duration_actual_ms,
+          t.stim_rect_px.x, t.stim_rect_px.y, t.stim_rect_px.w, t.stim_rect_px.h,
+          t.comprehension_correct ? 1 : 0, t.response_rt_ms
+        ].join(","));
+      });
+      download(`${session.participant_id}_g${session.rotation_group}_trials.csv`,
+               rows.join("\n"), "text/csv");
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", () => show("screen-intake"));
+  </script>
+</body>
+</html>

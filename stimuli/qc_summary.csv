@@ -1,0 +1,149 @@
+ad_id,brand,language,layout,region,id,x,y,w,h,area_frac,char_count,word_count,line_count
+ad_025,Gliss Kur,en,matched,headline,hl,36,332,568,73.4,0.0819,14,3,1
+ad_025,Gliss Kur,en,matched,product,prod,244,412,152,318,0.095,0,0,0
+ad_025,Gliss Kur,en,matched,brand,brand,266,486,108,75.4,0.016,52,8,4
+ad_025,Gliss Kur,en,matched,offer,offer,48,758,544,13,0.0139,45,7,1
+ad_025,Gliss Kur,en,alt,headline,hl,36,118,568,67,0.0748,14,3,1
+ad_025,Gliss Kur,en,alt,product,prod,244,412,152,318,0.095,0,0,0
+ad_025,Gliss Kur,en,alt,brand,brand,266,486,108,75.4,0.016,52,8,4
+ad_025,Gliss Kur,en,alt,offer,offer,48,742,544,24,0.0257,45,7,2
+ad_025,Gliss Kur,it,matched,headline,hl,36,332,568,73.4,0.0819,19,3,1
+ad_025,Gliss Kur,it,matched,product,prod,244,412,152,318,0.095,0,0,0
+ad_025,Gliss Kur,it,matched,brand,brand,266,486,108,75.4,0.016,55,7,4
+ad_025,Gliss Kur,it,matched,offer,offer,48,758,544,13,0.0139,52,10,1
+ad_025,Gliss Kur,it,alt,headline,hl,36,118,568,67,0.0748,19,3,1
+ad_025,Gliss Kur,it,alt,product,prod,244,412,152,318,0.095,0,0,0
+ad_025,Gliss Kur,it,alt,brand,brand,266,486,108,75.4,0.016,55,7,4
+ad_025,Gliss Kur,it,alt,offer,offer,48,742,544,24,0.0257,52,10,2
+ad_072,Cointreau,en,matched,headline,hl,30,52,294.5,122.9,0.0662,19,3,2
+ad_072,Cointreau,en,matched,product,prod,34,374,186,416,0.1416,0,0,0
+ad_072,Cointreau,en,matched,brand,brand,95.8,556.7,112.3,176.5,0.0363,59,8,9
+ad_072,Cointreau,en,matched,offer,offer,224,797,390,15,0.0107,21,4,1
+ad_072,Cointreau,en,matched,conditions,conditions,489,824,125,14,0.0032,17,1,1
+ad_072,Cointreau,en,alt,headline,hl,333.9,46,276.1,115.2,0.0582,19,3,2
+ad_072,Cointreau,en,alt,product,prod,34,374,186,416,0.1416,0,0,0
+ad_072,Cointreau,en,alt,brand,brand,95.8,556.7,112.3,176.5,0.0363,59,8,9
+ad_072,Cointreau,en,alt,offer,offer,30,196,580,15,0.0159,21,4,1
+ad_072,Cointreau,en,alt,conditions,conditions,489,824,125,14,0.0032,17,1,1
+ad_072,Cointreau,it,matched,headline,hl,30,52,296,122.9,0.0666,20,3,2
+ad_072,Cointreau,it,matched,product,prod,34,374,186,416,0.1416,0,0,0
+ad_072,Cointreau,it,matched,brand,brand,95.8,556.7,112.3,176.5,0.0363,58,8,9
+ad_072,Cointreau,it,matched,offer,offer,224,797,390,15,0.0107,22,3,1
+ad_072,Cointreau,it,matched,conditions,conditions,489,824,125,14,0.0032,17,1,1
+ad_072,Cointreau,it,alt,headline,hl,332.5,46,277.5,115.2,0.0585,20,3,2
+ad_072,Cointreau,it,alt,product,prod,34,374,186,416,0.1416,0,0,0
+ad_072,Cointreau,it,alt,brand,brand,95.8,556.7,112.3,176.5,0.0363,58,8,9
+ad_072,Cointreau,it,alt,offer,offer,30,196,580,15,0.0159,22,3,1
+ad_072,Cointreau,it,alt,conditions,conditions,489,824,125,14,0.0032,17,1,1
+ad_220,Bolletje Landoogst,en,matched,headline,hl,222,96,196,121.4,0.0487,165,29,8
+ad_220,Bolletje Landoogst,en,matched,product,prod,28,449,584,230,0.2751,0,0,0
+ad_220,Bolletje Landoogst,en,matched,offer,offer,26,722.8,444,16.3,0.0148,54,9,1
+ad_220,Bolletje Landoogst,en,matched,brand,brand,496,710,122,39,0.0097,17,4,2
+ad_220,Bolletje Landoogst,en,alt,headline,hl,36,72,248,94.4,0.0479,165,29,6
+ad_220,Bolletje Landoogst,en,alt,product,prod,28,449,584,230,0.2751,0,0,0
+ad_220,Bolletje Landoogst,en,alt,offer,offer,26,32,588,18.8,0.0226,54,9,1
+ad_220,Bolletje Landoogst,en,alt,brand,brand,496,710,122,39,0.0097,17,4,2
+ad_220,Bolletje Landoogst,it,matched,headline,hl,222,96,196,121.4,0.0487,171,25,8
+ad_220,Bolletje Landoogst,it,matched,product,prod,28,449,584,230,0.2751,0,0,0
+ad_220,Bolletje Landoogst,it,matched,offer,offer,26,722.8,444,16.3,0.0148,58,9,1
+ad_220,Bolletje Landoogst,it,matched,brand,brand,496,710,122,39,0.0097,17,3,2
+ad_220,Bolletje Landoogst,it,alt,headline,hl,36,72,248,110,0.0559,171,25,7
+ad_220,Bolletje Landoogst,it,alt,product,prod,28,449,584,230,0.2751,0,0,0
+ad_220,Bolletje Landoogst,it,alt,offer,offer,26,32,588,18.8,0.0226,58,9,1
+ad_220,Bolletje Landoogst,it,alt,brand,brand,496,710,122,39,0.0097,17,3,2
+ad_395,Bacardi Limón,en,matched,product,prod,332,150,96,152,0.0273,0,0,0
+ad_395,Bacardi Limón,en,matched,brand,brand,24,788,148.4,24,0.0067,13,2,2
+ad_395,Bacardi Limón,en,matched,headline,hl,304,534.8,300,153.2,0.0861,14,3,8
+ad_395,Bacardi Limón,en,matched,conditions,cond,620,32,10,433.1,0.0081,89,14,42
+ad_395,Bacardi Limón,en,alt,product,prod,332,150,96,152,0.0273,0,0,0
+ad_395,Bacardi Limón,en,alt,brand,brand,24,24,148.4,24,0.0067,13,2,2
+ad_395,Bacardi Limón,en,alt,headline,hl,26,636.8,300,153.2,0.0861,14,3,8
+ad_395,Bacardi Limón,en,alt,conditions,cond,620,32,10,433.1,0.0081,89,14,42
+ad_395,Bacardi Limón,it,matched,product,prod,332,150,96,152,0.0273,0,0,0
+ad_395,Bacardi Limón,it,matched,brand,brand,24,788,148.4,24,0.0067,13,2,2
+ad_395,Bacardi Limón,it,matched,headline,hl,304,534.8,300,153.2,0.0861,15,3,8
+ad_395,Bacardi Limón,it,matched,conditions,cond,620,32,10,445.1,0.0083,96,15,44
+ad_395,Bacardi Limón,it,alt,product,prod,332,150,96,152,0.0273,0,0,0
+ad_395,Bacardi Limón,it,alt,brand,brand,24,24,148.4,24,0.0067,13,2,2
+ad_395,Bacardi Limón,it,alt,headline,hl,26,636.8,300,153.2,0.0861,15,3,8
+ad_395,Bacardi Limón,it,alt,conditions,cond,620,32,10,445.1,0.0083,96,15,44
+ad_550,Sony Ericsson,en,matched,headline,hl,34,96,270,161.9,0.0784,41,8,5
+ad_550,Sony Ericsson,en,matched,product,prod,314,132,256,432,0.1984,0,0,0
+ad_550,Sony Ericsson,en,matched,conditions,cap,102,604,143.7,14,0.0036,24,3,1
+ad_550,Sony Ericsson,en,matched,offer,offer,42,652,556,98.6,0.0983,460,81,5
+ad_550,Sony Ericsson,en,matched,brand,brand,440.7,807,157.3,28,0.0079,13,2,1
+ad_550,Sony Ericsson,en,alt,headline,hl,34,632,572,148.9,0.1528,41,8,5
+ad_550,Sony Ericsson,en,alt,product,prod,314,132,256,432,0.1984,0,0,0
+ad_550,Sony Ericsson,en,alt,conditions,cap,102,604,143.7,14,0.0036,24,3,1
+ad_550,Sony Ericsson,en,alt,offer,offer,42,90,295,187.1,0.099,460,81,10
+ad_550,Sony Ericsson,en,alt,brand,brand,440.7,807,157.3,28,0.0079,13,2,1
+ad_550,Sony Ericsson,it,matched,headline,hl,34,96,270,161.9,0.0784,46,8,5
+ad_550,Sony Ericsson,it,matched,product,prod,314,132,256,432,0.1984,0,0,0
+ad_550,Sony Ericsson,it,matched,conditions,cap,102,604,156.1,14,0.0039,27,3,1
+ad_550,Sony Ericsson,it,matched,offer,offer,42,652,556,98.6,0.0983,460,70,5
+ad_550,Sony Ericsson,it,matched,brand,brand,440.7,807,157.3,28,0.0079,13,2,1
+ad_550,Sony Ericsson,it,alt,headline,hl,34,632,572,148.9,0.1528,46,8,5
+ad_550,Sony Ericsson,it,alt,product,prod,314,132,256,432,0.1984,0,0,0
+ad_550,Sony Ericsson,it,alt,conditions,cap,102,604,156.1,14,0.0039,27,3,1
+ad_550,Sony Ericsson,it,alt,offer,offer,42,90,295,187.1,0.099,460,70,10
+ad_550,Sony Ericsson,it,alt,brand,brand,440.7,807,157.3,28,0.0079,13,2,1
+ad_1220,Intel,en,matched,conditions,sub,36,98,568,24,0.0249,43,8,1
+ad_1220,Intel,en,matched,product,prod,196,204,248,246,0.1112,24,5,13
+ad_1220,Intel,en,matched,headline,hl,36,500,568,101.2,0.1048,36,8,2
+ad_1220,Intel,en,matched,offer,offer,38,715,564,65.1,0.0669,413,58,4
+ad_1220,Intel,en,matched,brand,brand,540.7,805,61.3,32,0.0036,6,1,1
+ad_1220,Intel,en,alt,conditions,sub,36,98,568,24,0.0249,43,8,1
+ad_1220,Intel,en,alt,product,prod,196,320,248,246,0.1112,24,5,13
+ad_1220,Intel,en,alt,headline,hl,36,164,568,92.4,0.0957,36,8,2
+ad_1220,Intel,en,alt,offer,offer,38,715,564,65.1,0.0669,413,58,4
+ad_1220,Intel,en,alt,brand,brand,540.7,805,61.3,32,0.0036,6,1,1
+ad_1220,Intel,it,matched,conditions,sub,36,98,568,24,0.0249,43,8,1
+ad_1220,Intel,it,matched,product,prod,196,204,248,246,0.1112,24,5,13
+ad_1220,Intel,it,matched,headline,hl,36,500,568,101.2,0.1048,40,8,2
+ad_1220,Intel,it,matched,offer,offer,38,715,564,81.3,0.0836,446,67,5
+ad_1220,Intel,it,matched,brand,brand,540.7,805,61.3,32,0.0036,6,1,1
+ad_1220,Intel,it,alt,conditions,sub,36,98,568,24,0.0249,43,8,1
+ad_1220,Intel,it,alt,product,prod,196,320,248,246,0.1112,24,5,13
+ad_1220,Intel,it,alt,headline,hl,36,164,568,92.4,0.0957,40,8,2
+ad_1220,Intel,it,alt,offer,offer,38,715,564,81.3,0.0836,446,67,5
+ad_1220,Intel,it,alt,brand,brand,540.7,805,61.3,32,0.0036,6,1,1
+ad_2200,L'Oréal Paris,en,matched,brand,brand,0,10,640,54,0.0679,13,2,3
+ad_2200,L'Oréal Paris,en,matched,headline,hl,372,112,250,181.9,0.0894,128,19,9
+ad_2200,L'Oréal Paris,en,matched,product,prod,342,530,136,225,0.0601,0,0,0
+ad_2200,L'Oréal Paris,en,matched,offer,offer,382,382,238,131.1,0.0613,240,38,7
+ad_2200,L'Oréal Paris,en,matched,conditions,cond,14,758.1,192.1,22.9,0.0086,67,10,2
+ad_2200,L'Oréal Paris,en,alt,brand,brand,0,10,640,54,0.0679,13,2,3
+ad_2200,L'Oréal Paris,en,alt,headline,hl,372,84,250,201.9,0.0992,128,19,11
+ad_2200,L'Oréal Paris,en,alt,product,prod,342,530,136,225,0.0601,0,0,0
+ad_2200,L'Oréal Paris,en,alt,offer,offer,22,668,358,147.1,0.1035,240,38,8
+ad_2200,L'Oréal Paris,en,alt,conditions,cond,14,758.1,192.1,22.9,0.0086,67,10,2
+ad_2200,L'Oréal Paris,it,matched,brand,brand,0,10,640,54,0.0679,13,2,3
+ad_2200,L'Oréal Paris,it,matched,headline,hl,372,112,250,181.9,0.0894,95,15,9
+ad_2200,L'Oréal Paris,it,matched,product,prod,342,530,136,225,0.0601,0,0,0
+ad_2200,L'Oréal Paris,it,matched,offer,offer,382,382,238,131.1,0.0613,238,39,7
+ad_2200,L'Oréal Paris,it,matched,conditions,cond,14,758.1,183.9,22.9,0.0083,65,9,2
+ad_2200,L'Oréal Paris,it,alt,brand,brand,0,10,640,54,0.0679,13,2,3
+ad_2200,L'Oréal Paris,it,alt,headline,hl,372,84,250,201.9,0.0992,95,15,11
+ad_2200,L'Oréal Paris,it,alt,product,prod,342,530,136,225,0.0601,0,0,0
+ad_2200,L'Oréal Paris,it,alt,offer,offer,22,668,358,134.4,0.0946,238,39,7
+ad_2200,L'Oréal Paris,it,alt,conditions,cond,14,758.1,183.9,22.9,0.0083,65,9,2
+ad_2800,Lexus SC430,en,matched,product,prod,72,236,492,274,0.2472,0,0,0
+ad_2800,Lexus SC430,en,matched,headline,hl,28,66,584,39,0.0418,29,5,1
+ad_2800,Lexus SC430,en,matched,offer,offer,24,604,300,85.1,0.0468,148,29,4
+ad_2800,Lexus SC430,en,matched,brand,brand,338,696,302,36,0.0199,27,5,2
+ad_2800,Lexus SC430,en,matched,conditions,cond,24,809.3,592,22.7,0.0246,284,44,2
+ad_2800,Lexus SC430,en,alt,product,prod,72,236,492,274,0.2472,0,0,0
+ad_2800,Lexus SC430,en,alt,headline,hl,28,598,584,30,0.0321,29,5,1
+ad_2800,Lexus SC430,en,alt,offer,offer,316,58,300,139.5,0.0767,148,29,7
+ad_2800,Lexus SC430,en,alt,brand,brand,338,696,302,36,0.0199,27,5,2
+ad_2800,Lexus SC430,en,alt,conditions,cond,24,809.3,592,22.7,0.0246,284,44,2
+ad_2800,Lexus SC430,it,matched,product,prod,72,236,492,274,0.2472,0,0,0
+ad_2800,Lexus SC430,it,matched,headline,hl,28,66,584,39,0.0418,27,4,1
+ad_2800,Lexus SC430,it,matched,offer,offer,24,604,300,104.1,0.0573,145,29,5
+ad_2800,Lexus SC430,it,matched,brand,brand,338,696,302,36,0.0199,29,4,2
+ad_2800,Lexus SC430,it,matched,conditions,cond,24,809.3,592,22.7,0.0246,278,42,2
+ad_2800,Lexus SC430,it,alt,product,prod,72,236,492,274,0.2472,0,0,0
+ad_2800,Lexus SC430,it,alt,headline,hl,28,598,584,30,0.0321,27,4,1
+ad_2800,Lexus SC430,it,alt,offer,offer,316,58,300,139.5,0.0767,145,29,7
+ad_2800,Lexus SC430,it,alt,brand,brand,338,696,302,36,0.0199,29,4,2
+ad_2800,Lexus SC430,it,alt,conditions,cond,24,809.3,592,22.7,0.0246,278,42,2

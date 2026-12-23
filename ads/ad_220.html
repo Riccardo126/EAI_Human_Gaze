@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ad 220 (Right) — Bolletje Landoogst (EN / IT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ad_base.css">
+  <style>
+    .ad-stage {
+      width: 640px;
+      height: 763px;
+      background: #6c8dc2;
+    }
+
+    /* Subtle crop-mark corner frame in the sky just like original */
+    .sky-copy-box {
+      position: absolute;
+      left: 222px;
+      top: 96px;
+      width: 196px;
+      padding: 16px 14px;
+      text-align: center;
+      color: #ffffff;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 10.5px;
+      line-height: 1.42;
+      text-shadow: 0 1px 4px rgba(15, 35, 70, 0.55);
+      transition: all 0.2s ease;
+    }
+    /* Four tiny crop marks */
+    .sky-copy-box::before,
+    .sky-copy-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .crop-mark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: rgba(255, 255, 255, 0.72);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .cm-tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
+    .cm-tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+    .cm-bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+    .cm-br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+    .ad-stage[data-layout="alt"] .sky-copy-box {
+      left: 36px;
+      top: 72px;
+      width: 248px;
+      text-align: left;
+      font-size: 11px;
+    }
+
+    .product-zone {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 84px;
+      height: 230px;
+      pointer-events: none;
+    }
+
+    .bottom-bar-gradient {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 86px;
+      background: linear-gradient(0deg, rgba(28, 12, 6, 0.86) 0%, rgba(28, 12, 6, 0) 100%);
+      pointer-events: none;
+    }
+
+    .tagline {
+      position: absolute;
+      left: 26px;
+      right: 170px;
+      bottom: 24px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+      transition: all 0.2s ease;
+    }
+
+    .ad-stage[data-layout="alt"] .tagline {
+      left: 26px;
+      right: 26px;
+      bottom: auto;
+      top: 32px;
+      font-size: 15px;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(15, 35, 70, 0.7);
+    }
+
+    /* Bolletje diamond brand badge */
+    .brand-logo {
+      position: absolute;
+      right: 22px;
+      bottom: 14px;
+      width: 122px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+    }
+    .brand-logo .script-top {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 12px;
+      color: #fff;
+      margin-bottom: -6px;
+      margin-left: 16px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      z-index: 2;
+    }
+    .brand-logo .pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #c82026;
+      border: 2px solid #fff;
+      border-radius: 4px;
+      padding: 3px 10px 3px 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+    .brand-logo .diamond {
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      transform: rotate(45deg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 4px 0 2px;
+    }
+    .brand-logo .diamond span {
+      transform: rotate(-45deg);
+      font-size: 11px;
+      font-weight: 800;
+      color: #c82026;
+    }
+    .brand-logo .wordmark {
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-stage" class="ad-stage" data-ad-id="ad_220" data-brand="Bolletje Landoogst" data-layout="matched" data-ref="../reference_originals/cropped/ad_220.png">
+    <img class="ad-bg" src="../assets/bg_220.png" alt="Golden wheat field, blue sky and spiced loaf cake on wooden table">
+    <div class="bottom-bar-gradient"></div>
+
+    <div class="sky-copy-box" id="hl" data-aoi="headline">
+      <span class="crop-mark cm-tl"></span>
+      <span class="crop-mark cm-tr"></span>
+      <span class="crop-mark cm-bl"></span>
+      <span class="crop-mark cm-br"></span>
+      <span data-en="Oops — looks like the printer already ate the free slice! Can't blame him: Landoogst Artisan Cake is simply irresistible. Guess you'll have to grab one at the store."
+            data-it="Ops — sembra che lo stampatore si sia già mangiato la fetta! Impossibile biasimarlo: il dolce artigianale Landoogst è semplicemente irresistibile. Tocca andare in negozio.">Oops — looks like the printer already ate the free slice! Can't blame him: Landoogst Artisan Cake is simply irresistible. Guess you'll have to grab one at the store.</span>
+    </div>
+
+    <div class="product-zone" id="prod" data-aoi="product"></div>
+
+    <div class="tagline" id="offer" data-aoi="offer"
+         data-en="Landoogst Artisan Cake. The tastiest cake in the land."
+         data-it="Landoogst Dolce Artigianale. Il dolce più buono del paese.">Landoogst Artisan Cake. The tastiest cake in the land.</div>
+
+    <div class="brand-logo" id="brand" data-aoi="brand">
+      <div class="script-top" data-en="I want" data-it="voglio">I want</div>
+      <div class="pill">
+        <span class="diamond"><span>B</span></span>
+        <span class="wordmark">Bolletje</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/ad_controls.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "ad_id": "ad_072",
+  "brand": "Cointreau",
+  "language": "it",
+  "layout": "alt",
+  "canvas_px": {
+    "width": 640,
+    "height": 854
+  },
+  "regions": [
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 332.5,
+        "y": 46,
+        "w": 277.5,
+        "h": 115.2
+      },
+      "bbox_norm": {
+        "x": 0.5195,
+        "y": 0.0539,
+        "w": 0.4336,
+        "h": 0.1349
+      },
+      "area_frac": 0.0585,
+      "char_count": 20,
+      "word_count": 3,
+      "line_count": 2,
+      "text_preview": "BRILLA CON COINTREAU"
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 34,
+        "y": 374,
+        "w": 186,
+        "h": 416
+      },
+      "bbox_norm": {
+        "x": 0.0531,
+        "y": 0.4379,
+        "w": 0.2906,
+        "h": 0.4871
+      },
+      "area_frac": 0.1416,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 95.8,
+        "y": 556.7,
+        "w": 112.3,
+        "h": 176.5
+      },
+      "bbox_norm": {
+        "x": 0.1497,
+        "y": 0.6519,
+        "w": 0.1755,
+        "h": 0.2067
+      },
+      "area_frac": 0.0363,
+      "char_count": 58,
+      "word_count": 8,
+      "line_count": 9,
+      "text_preview": "COINTREAU Spécialité de France DEPUIS 1849 ARMONIA SOTTILE"
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 30,
+        "y": 196,
+        "w": 580,
+        "h": 15
+      },
+      "bbox_norm": {
+        "x": 0.0469,
+        "y": 0.2295,
+        "w": 0.9063,
+        "h": 0.0176
+      },
+      "area_frac": 0.0159,
+      "char_count": 22,
+      "word_count": 3,
+      "line_count": 1,
+      "text_preview": "PURO SPIRITO D'ARANCIA"
+    },
+    {
+      "region": "conditions",
+      "id": "conditions",
+      "bbox_px": {
+        "x": 489,
+        "y": 824,
+        "w": 125,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.7641,
+        "y": 0.9649,
+        "w": 0.1953,
+        "h": 0.0164
+      },
+      "area_frac": 0.0032,
+      "char_count": 17,
+      "word_count": 1,
+      "line_count": 1,
+      "text_preview": "www.cointreau.com"
+    }
+  ]
+}

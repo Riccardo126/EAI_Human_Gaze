@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ad 2800 — Lexus SC430 (EN / IT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ad_base.css">
+  <style>
+    .ad-stage {
+      width: 640px;
+      height: 852px;
+      background: #ffffff;
+      color: #1c1e21;
+      font-family: "Inter", Arial, sans-serif;
+    }
+
+    /* Position the generated studio car image cleanly in the center */
+    .car-photo-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 108px;
+      height: 480px;
+      overflow: hidden;
+    }
+    .car-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      display: block;
+    }
+    /* Smooth white top & bottom blends so car seamlessly sits on #FFFFFF */
+    .car-photo-wrap::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 120px;
+      background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .car-photo-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 85px;
+      background: linear-gradient(0deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    .headline {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      top: 66px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #202327;
+      transition: all 0.2s ease;
+    }
+
+    .ad-stage[data-layout="alt"] .headline {
+      top: 598px;
+      font-size: 25px;
+      text-align: left;
+    }
+
+    .car-url {
+      position: absolute;
+      right: 22px;
+      top: 552px;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .product-aoi {
+      position: absolute;
+      left: 72px;
+      top: 236px;
+      width: 492px;
+      height: 274px;
+      pointer-events: none;
+    }
+
+    .offer-block {
+      position: absolute;
+      left: 24px;
+      top: 604px;
+      width: 300px;
+      transition: all 0.2s ease;
+    }
+    .offer-block h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: #181a1d;
+    }
+    .offer-block p {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #2c3035;
+    }
+
+    .ad-stage[data-layout="alt"] .offer-block {
+      top: 58px;
+      left: auto;
+      right: 24px;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 8px 12px;
+      border-radius: 4px;
+      border-right: 3px solid #c8262e;
+    }
+
+    /* Right brand strip with "The Art of Perfection" + black Lexus badge */
+    .brand-strip {
+      position: absolute;
+      right: 0;
+      top: 696px;
+      width: 302px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      background: #d8dade;
+    }
+    .brand-strip .art {
+      flex: 1;
+      text-align: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      color: #3a3d42;
+    }
+    .brand-strip .lexus-pill {
+      background: #111315;
+      color: #ffffff;
+      height: 100%;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .bottom-tagline {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 760px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e2124;
+    }
+
+    .conditions {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 20px;
+      font-size: 8px;
+      line-height: 1.42;
+      color: #5a6068;
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-stage" class="ad-stage" data-ad-id="ad_2800" data-brand="Lexus SC430" data-layout="matched" data-ref="../reference_originals/cropped/ad_2800.png">
+    <div class="car-photo-wrap">
+      <img src="../assets/bg_2800.png" alt="Silver luxury convertible sports car on sweeping crimson red carpet">
+    </div>
+    <div class="product-aoi" id="prod" data-aoi="product"></div>
+
+    <div class="headline" id="hl" data-aoi="headline"
+         data-en="Every Lexus is an experience."
+         data-it="Ogni Lexus è un'esperienza.">Every Lexus is an experience.</div>
+
+    <div class="car-url">www.lexus.nl</div>
+
+    <div class="offer-block" id="offer" data-aoi="offer">
+      <h2 data-en="Lexus SC430. A cabrio &amp; a coupé."
+          data-it="Lexus SC430. Una cabrio &amp; una coupé.">Lexus SC430. A cabrio &amp; a coupé.</h2>
+      <p data-html="true"
+         data-en="Lexus SC430 from € 101,250.-<br>Lease price from € 1,935.- per month.<br>Lexus range from € 30,500.- / € 633.- per month."
+         data-it="Lexus SC430 da € 101.250.-<br>Canone leasing da € 1.935.- al mese.<br>Gamma Lexus da € 30.500.- / € 633.- al mese.">Lexus SC430 from € 101,250.-<br>Lease price from € 1,935.- per month.<br>Lexus range from € 30,500.- / € 633.- per month.</p>
+    </div>
+
+    <div class="brand-strip" id="brand" data-aoi="brand">
+      <div class="art" data-en="The Art of Perfection" data-it="L'Arte della Perfezione">The Art of Perfection</div>
+      <div class="lexus-pill">LEXUS</div>
+    </div>
+
+    <div class="bottom-tagline"
+         data-en="The 'Red Carpet' symbolizes our dedication to achieving perfection in service as well."
+         data-it="Il 'Red Carpet' simboleggia il nostro impegno a raggiungere la perfezione anche nel servizio.">The 'Red Carpet' symbolizes our dedication to achieving perfection in service as well.</div>
+
+    <div class="conditions" id="cond" data-aoi="conditions"
+         data-en="Prices include VAT, exclude delivery costs and disposal fee. Lease prices (Lexus Lease) based on full operational lease, 48 months, 20,000 km/year, 75% no-claim, excl. VAT and fuel. Average fuel consumption 12.0 L/100 km (8.3 km/L), CO₂ 287 g/km. Subject to change. Info: 0162-585288."
+         data-it="Prezzi IVA inclusa, esclusi costi di messa su strada e contributo smaltimento. Canoni leasing (Lexus Lease) su noleggio full operational, 48 mesi, 20.000 km/anno, IVA e carburante esclusi. Consumo medio 12,0 L/100 km (8,3 km/L), CO₂ 287 g/km. Salvo modifiche. Info: 0162-585288.">Prices include VAT, exclude delivery costs and disposal fee. Lease prices (Lexus Lease) based on full operational lease, 48 months, 20,000 km/year, 75% no-claim, excl. VAT and fuel. Average fuel consumption 12.0 L/100 km (8.3 km/L), CO₂ 287 g/km. Subject to change. Info: 0162-585288.</div>
+  </div>
+
+  <script src="../js/ad_controls.js"></script>
+</body>
+</html>

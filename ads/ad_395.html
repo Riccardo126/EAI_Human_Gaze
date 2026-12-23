@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ad 395 — Bacardi Limón &amp; Orange (EN / IT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Lobster+Two:ital,wght@0,700;1,700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ad_base.css">
+  <style>
+    .ad-stage {
+      width: 640px;
+      height: 834px;
+      background: #1a120d;
+    }
+
+    .sunset-tone {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(40, 22, 12, 0.14) 0%, rgba(40, 22, 12, 0) 45%, rgba(20, 12, 8, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    .product-zone {
+      position: absolute;
+      left: 332px;
+      top: 150px;
+      width: 96px;
+      height: 152px;
+      pointer-events: none;
+    }
+
+    /* Printed label text aligned directly onto the tilted white bottle label */
+    .bottle-label {
+      position: absolute;
+      left: 366.5px;
+      top: 219px;
+      width: 30px;
+      height: 38px;
+      transform: rotate(-22.5deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "Cinzel Decorative", Georgia, serif;
+      color: #1c1915;
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+      pointer-events: none;
+      line-height: 1.05;
+    }
+    .bottle-label .bl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #9c1f24;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3px;
+    }
+    .bottle-label .bl-brand {
+      font-size: 4.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .bottle-label .bl-flavor {
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 5.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #2c2410;
+      margin-top: 2px;
+    }
+    .bottle-label .bl-sub {
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 2.6px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #444;
+      margin-top: 2px;
+    }
+
+    .headline-lockup {
+      position: absolute;
+      right: 36px;
+      bottom: 146px;
+      width: 300px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .headline-lockup .limon {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      font-weight: 900;
+      font-size: 62px;
+      line-height: 0.92;
+      color: #f6ea1c;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 0 #2b1d05, 0 6px 18px rgba(0, 0, 0, 0.65);
+    }
+    .headline-lockup .amp {
+      font-family: "Lobster Two", Georgia, serif;
+      font-style: italic;
+      font-size: 46px;
+      line-height: 0.85;
+      color: #ffe240;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      margin: -4px 0;
+    }
+    .headline-lockup .orange {
+      font-family: "Lobster Two", Georgia, serif;
+      font-weight: 700;
+      font-size: 74px;
+      line-height: 0.88;
+      color: #ef6a1a;
+      text-shadow: 0 3px 0 #3f1303, 0 6px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    .ad-stage[data-layout="alt"] .headline-lockup {
+      right: auto;
+      left: 26px;
+      bottom: 44px;
+      text-align: left;
+    }
+
+    .brand-tag {
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 250, 240, 0.95);
+      background: rgba(20, 12, 8, 0.45);
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 224, 120, 0.5);
+    }
+
+    .ad-stage[data-layout="alt"] .brand-tag {
+      bottom: auto;
+      top: 24px;
+    }
+
+    .legal-vertical {
+      position: absolute;
+      right: 10px;
+      top: 32px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 8.5px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.82);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-stage" class="ad-stage" data-ad-id="ad_395" data-brand="Bacardi Limón" data-layout="matched" data-ref="../reference_originals/cropped/ad_395.png">
+    <img class="ad-bg" src="../assets/bg_395.png" alt="Couple on sunlit beach holding clear spirits bottle">
+    <div class="sunset-tone"></div>
+
+    <div class="product-zone" id="prod" data-aoi="product"></div>
+
+    <div class="bottle-label" aria-hidden="true">
+      <div class="bl-dot">B</div>
+      <div class="bl-brand">BACARDÍ</div>
+      <div class="bl-flavor">LIMÓN</div>
+      <div class="bl-sub" data-en="Original Citrus Rum" data-it="Rum agli Agrumi">Original Citrus Rum</div>
+    </div>
+
+    <div class="brand-tag" id="brand" data-aoi="brand">BACARDÍ LIMÓN</div>
+
+    <div class="headline-lockup" id="hl" data-aoi="headline">
+      <div class="limon">LIMÓN</div>
+      <div class="amp">&amp;</div>
+      <div class="orange" data-en="Orange" data-it="Arancia">Orange</div>
+    </div>
+
+    <div class="legal-vertical" id="cond" data-aoi="conditions"
+         data-en="BACARDÍ, LIMÓN and the Bat Device are registered trademarks of Bacardi &amp; Company Limited."
+         data-it="BACARDÍ, LIMÓN e il simbolo del pipistrello sono marchi registrati di Bacardi &amp; Company Limited.">BACARDÍ, LIMÓN and the Bat Device are registered trademarks of Bacardi &amp; Company Limited.</div>
+  </div>
+
+  <script src="../js/ad_controls.js"></script>
+</body>
+</html>

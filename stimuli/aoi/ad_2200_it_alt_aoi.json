@@ -1,0 +1,117 @@
+{
+  "ad_id": "ad_2200",
+  "brand": "L'Oréal Paris",
+  "language": "it",
+  "layout": "alt",
+  "canvas_px": {
+    "width": 640,
+    "height": 795
+  },
+  "regions": [
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 0,
+        "y": 10,
+        "w": 640,
+        "h": 54
+      },
+      "bbox_norm": {
+        "x": 0,
+        "y": 0.0126,
+        "w": 1,
+        "h": 0.0679
+      },
+      "area_frac": 0.0679,
+      "char_count": 13,
+      "word_count": 2,
+      "line_count": 3,
+      "text_preview": "L'ORÉAL PARIS"
+    },
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 372,
+        "y": 84,
+        "w": 250,
+        "h": 201.9
+      },
+      "bbox_norm": {
+        "x": 0.5813,
+        "y": 0.1057,
+        "w": 0.3906,
+        "h": 0.254
+      },
+      "area_frac": 0.0992,
+      "char_count": 95,
+      "word_count": 15,
+      "line_count": 11,
+      "text_preview": "8 ORE SENZA RITOCCO SENZA SECCHEZZA INVINCIBLE TENUTA EXTRA FORTE E COMFORT MAI RAGGIUNTO PRIMA"
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 342,
+        "y": 530,
+        "w": 136,
+        "h": 225
+      },
+      "bbox_norm": {
+        "x": 0.5344,
+        "y": 0.6667,
+        "w": 0.2125,
+        "h": 0.283
+      },
+      "area_frac": 0.0601,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 22,
+        "y": 668,
+        "w": 358,
+        "h": 134.4
+      },
+      "bbox_norm": {
+        "x": 0.0344,
+        "y": 0.8403,
+        "w": 0.5594,
+        "h": 0.1691
+      },
+      "area_frac": 0.0946,
+      "char_count": 238,
+      "word_count": 39,
+      "line_count": 7,
+      "text_preview": "Rossetto. Lunga durata. Comfort ottimale. • Dura 8 ore senza ritocchi né secchezza grazie alla tecnologia Color Guard™. "
+    },
+    {
+      "region": "conditions",
+      "id": "cond",
+      "bbox_px": {
+        "x": 14,
+        "y": 758.1,
+        "w": 183.9,
+        "h": 22.9
+      },
+      "bbox_norm": {
+        "x": 0.0219,
+        "y": 0.9536,
+        "w": 0.2873,
+        "h": 0.0288
+      },
+      "area_frac": 0.0083,
+      "char_count": 65,
+      "word_count": 9,
+      "line_count": 2,
+      "text_preview": "Invincible tonalità 520 e smalto Jet Set 403. www.lorealparis.com"
+    }
+  ]
+}

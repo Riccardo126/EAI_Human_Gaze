@@ -1,0 +1,117 @@
+{
+  "ad_id": "ad_550",
+  "brand": "Sony Ericsson",
+  "language": "en",
+  "layout": "alt",
+  "canvas_px": {
+    "width": 640,
+    "height": 871
+  },
+  "regions": [
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 34,
+        "y": 632,
+        "w": 572,
+        "h": 148.9
+      },
+      "bbox_norm": {
+        "x": 0.0531,
+        "y": 0.7256,
+        "w": 0.8938,
+        "h": 0.171
+      },
+      "area_frac": 0.1528,
+      "char_count": 41,
+      "word_count": 8,
+      "line_count": 5,
+      "text_preview": "No hands. No wires. No fines. With color."
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 314,
+        "y": 132,
+        "w": 256,
+        "h": 432
+      },
+      "bbox_norm": {
+        "x": 0.4906,
+        "y": 0.1515,
+        "w": 0.4,
+        "h": 0.496
+      },
+      "area_frac": 0.1984,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "conditions",
+      "id": "cap",
+      "bbox_px": {
+        "x": 102,
+        "y": 604,
+        "w": 143.7,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.1594,
+        "y": 0.6935,
+        "w": 0.2245,
+        "h": 0.0161
+      },
+      "area_frac": 0.0036,
+      "char_count": 24,
+      "word_count": 3,
+      "line_count": 1,
+      "text_preview": "Bluetooth headset HBH-20"
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 42,
+        "y": 90,
+        "w": 295,
+        "h": 187.1
+      },
+      "bbox_norm": {
+        "x": 0.0656,
+        "y": 0.1033,
+        "w": 0.4609,
+        "h": 0.2148
+      },
+      "area_frac": 0.099,
+      "char_count": 460,
+      "word_count": 81,
+      "line_count": 10,
+      "text_preview": "The new Ericsson T68. With Bluetooth! The new, colorful Ericsson T68 and Bluetooth headset. No need to install a car kit"
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 440.7,
+        "y": 807,
+        "w": 157.3,
+        "h": 28
+      },
+      "bbox_norm": {
+        "x": 0.6886,
+        "y": 0.9265,
+        "w": 0.2458,
+        "h": 0.0321
+      },
+      "area_frac": 0.0079,
+      "char_count": 13,
+      "word_count": 2,
+      "line_count": 1,
+      "text_preview": "Sony Ericsson"
+    }
+  ]
+}

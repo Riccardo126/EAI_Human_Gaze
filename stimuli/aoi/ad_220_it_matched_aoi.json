@@ -1,0 +1,96 @@
+{
+  "ad_id": "ad_220",
+  "brand": "Bolletje Landoogst",
+  "language": "it",
+  "layout": "matched",
+  "canvas_px": {
+    "width": 640,
+    "height": 763
+  },
+  "regions": [
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 222,
+        "y": 96,
+        "w": 196,
+        "h": 121.4
+      },
+      "bbox_norm": {
+        "x": 0.3469,
+        "y": 0.1258,
+        "w": 0.3063,
+        "h": 0.1591
+      },
+      "area_frac": 0.0487,
+      "char_count": 171,
+      "word_count": 25,
+      "line_count": 8,
+      "text_preview": "Ops — sembra che lo stampatore si sia già mangiato la fetta! Impossibile biasimarlo: il dolce artigianale Landoogst è se"
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 28,
+        "y": 449,
+        "w": 584,
+        "h": 230
+      },
+      "bbox_norm": {
+        "x": 0.0437,
+        "y": 0.5885,
+        "w": 0.9125,
+        "h": 0.3014
+      },
+      "area_frac": 0.2751,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 26,
+        "y": 722.8,
+        "w": 444,
+        "h": 16.3
+      },
+      "bbox_norm": {
+        "x": 0.0406,
+        "y": 0.9473,
+        "w": 0.6937,
+        "h": 0.0214
+      },
+      "area_frac": 0.0148,
+      "char_count": 58,
+      "word_count": 9,
+      "line_count": 1,
+      "text_preview": "Landoogst Dolce Artigianale. Il dolce più buono del paese."
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 496,
+        "y": 710,
+        "w": 122,
+        "h": 39
+      },
+      "bbox_norm": {
+        "x": 0.775,
+        "y": 0.9305,
+        "w": 0.1906,
+        "h": 0.0511
+      },
+      "area_frac": 0.0097,
+      "char_count": 17,
+      "word_count": 3,
+      "line_count": 2,
+      "text_preview": "voglio B Bolletje"
+    }
+  ]
+}

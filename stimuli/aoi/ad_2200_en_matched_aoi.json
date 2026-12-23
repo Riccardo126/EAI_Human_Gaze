@@ -1,0 +1,117 @@
+{
+  "ad_id": "ad_2200",
+  "brand": "L'Oréal Paris",
+  "language": "en",
+  "layout": "matched",
+  "canvas_px": {
+    "width": 640,
+    "height": 795
+  },
+  "regions": [
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 0,
+        "y": 10,
+        "w": 640,
+        "h": 54
+      },
+      "bbox_norm": {
+        "x": 0,
+        "y": 0.0126,
+        "w": 1,
+        "h": 0.0679
+      },
+      "area_frac": 0.0679,
+      "char_count": 13,
+      "word_count": 2,
+      "line_count": 3,
+      "text_preview": "L'ORÉAL PARIS"
+    },
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 372,
+        "y": 112,
+        "w": 250,
+        "h": 181.9
+      },
+      "bbox_norm": {
+        "x": 0.5813,
+        "y": 0.1409,
+        "w": 0.3906,
+        "h": 0.2288
+      },
+      "area_frac": 0.0894,
+      "char_count": 128,
+      "word_count": 19,
+      "line_count": 9,
+      "text_preview": "8 HOURS WITHOUT TOUCH-UPS WITHOUT DRYING OUT INVINCIBLE EXTREMELY HIGH DEGREE OF LASTING POWER AND NEVER BEFORE ACHIEVED"
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 342,
+        "y": 530,
+        "w": 136,
+        "h": 225
+      },
+      "bbox_norm": {
+        "x": 0.5344,
+        "y": 0.6667,
+        "w": 0.2125,
+        "h": 0.283
+      },
+      "area_frac": 0.0601,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 382,
+        "y": 382,
+        "w": 238,
+        "h": 131.1
+      },
+      "bbox_norm": {
+        "x": 0.5969,
+        "y": 0.4805,
+        "w": 0.3719,
+        "h": 0.1649
+      },
+      "area_frac": 0.0613,
+      "char_count": 240,
+      "word_count": 38,
+      "line_count": 7,
+      "text_preview": "Lipstick. Long-lasting. Optimal comfort. • Lasts 8 hours without touch-ups or drying thanks to Color Guard™ technology. "
+    },
+    {
+      "region": "conditions",
+      "id": "cond",
+      "bbox_px": {
+        "x": 14,
+        "y": 758.1,
+        "w": 192.1,
+        "h": 22.9
+      },
+      "bbox_norm": {
+        "x": 0.0219,
+        "y": 0.9536,
+        "w": 0.3002,
+        "h": 0.0288
+      },
+      "area_frac": 0.0086,
+      "char_count": 67,
+      "word_count": 10,
+      "line_count": 2,
+      "text_preview": "Invincible shade 520 & Jet Set nail polish 403. www.lorealparis.com"
+    }
+  ]
+}

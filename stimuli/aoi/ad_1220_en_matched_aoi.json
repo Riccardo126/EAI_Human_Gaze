@@ -1,0 +1,117 @@
+{
+  "ad_id": "ad_1220",
+  "brand": "Intel",
+  "language": "en",
+  "layout": "matched",
+  "canvas_px": {
+    "width": 640,
+    "height": 857
+  },
+  "regions": [
+    {
+      "region": "conditions",
+      "id": "sub",
+      "bbox_px": {
+        "x": 36,
+        "y": 98,
+        "w": 568,
+        "h": 24
+      },
+      "bbox_norm": {
+        "x": 0.0563,
+        "y": 0.1144,
+        "w": 0.8875,
+        "h": 0.028
+      },
+      "area_frac": 0.0249,
+      "char_count": 43,
+      "word_count": 8,
+      "line_count": 1,
+      "text_preview": "The Mobile Intel® Pentium® 4 Processor - M."
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 196,
+        "y": 204,
+        "w": 248,
+        "h": 246
+      },
+      "bbox_norm": {
+        "x": 0.3063,
+        "y": 0.238,
+        "w": 0.3875,
+        "h": 0.287
+      },
+      "area_frac": 0.1112,
+      "char_count": 24,
+      "word_count": 5,
+      "line_count": 13,
+      "text_preview": "intel inside m pentium 4"
+    },
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 36,
+        "y": 500,
+        "w": 568,
+        "h": 101.2
+      },
+      "bbox_norm": {
+        "x": 0.0563,
+        "y": 0.5834,
+        "w": 0.8875,
+        "h": 0.1181
+      },
+      "area_frac": 0.1048,
+      "char_count": 36,
+      "word_count": 8,
+      "line_count": 2,
+      "text_preview": "A special design for life on the go."
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 38,
+        "y": 715,
+        "w": 564,
+        "h": 65.1
+      },
+      "bbox_norm": {
+        "x": 0.0594,
+        "y": 0.8343,
+        "w": 0.8812,
+        "h": 0.076
+      },
+      "area_frac": 0.0669,
+      "char_count": 413,
+      "word_count": 58,
+      "line_count": 4,
+      "text_preview": "Good news for mobile workers. The Mobile Intel® Pentium® 4 Processor - M is now available. Engineered specifically for m"
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 540.7,
+        "y": 805,
+        "w": 61.3,
+        "h": 32
+      },
+      "bbox_norm": {
+        "x": 0.8448,
+        "y": 0.9393,
+        "w": 0.0958,
+        "h": 0.0373
+      },
+      "area_frac": 0.0036,
+      "char_count": 6,
+      "word_count": 1,
+      "line_count": 1,
+      "text_preview": "intel®"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ad 72 — Cointreau (EN / IT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Playfair+Display:ital,wght@0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ad_base.css">
+  <style>
+    .ad-stage {
+      width: 640px;
+      height: 854px;
+      background: #0a090d;
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 5, 10, 0.55) 0%, rgba(6, 5, 10, 0) 32%),
+        linear-gradient(0deg, rgba(6, 4, 8, 0.85) 0%, rgba(6, 4, 8, 0) 20%);
+      pointer-events: none;
+    }
+
+    .headline {
+      position: absolute;
+      left: 30px;
+      top: 52px;
+      font-family: "Oswald", "Arial Narrow", sans-serif;
+      font-weight: 300;
+      font-size: 64px;
+      line-height: 0.96;
+      letter-spacing: 0.04em;
+      color: #f4f2ee;
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    .ad-stage[data-layout="alt"] .headline {
+      left: auto;
+      right: 30px;
+      top: 46px;
+      text-align: right;
+      font-size: 60px;
+    }
+
+    .bottle-product-aoi {
+      position: absolute;
+      left: 34px;
+      top: 374px;
+      width: 186px;
+      height: 416px;
+      pointer-events: none;
+    }
+
+    /* Crisp label text overlaid onto the generated blank cream-and-red vintage label */
+    .bottle-label {
+      position: absolute;
+      left: 98px;
+      top: 560px;
+      width: 108px;
+      height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 12px;
+      text-align: center;
+      transform: rotate(-1.5deg) skewY(-2deg);
+      pointer-events: auto;
+    }
+    .bottle-label .c-ribbon {
+      background: #8c2320;
+      color: #f9efe0;
+      font-family: "Oswald", sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border: 1px solid #d5b278;
+      width: 100%;
+    }
+    .bottle-label .c-spec {
+      margin-top: 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 10px;
+      color: #5b281c;
+      line-height: 1.15;
+    }
+    .bottle-label .c-est {
+      font-family: "Montserrat", sans-serif;
+      font-size: 6px;
+      letter-spacing: 0.1em;
+      color: #6b4b38;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+    .bottle-label .c-foot {
+      margin-top: auto;
+      margin-bottom: 14px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 6px;
+      letter-spacing: 0.06em;
+      color: #5b281c;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      position: absolute;
+      left: 224px;
+      right: 26px;
+      bottom: 42px;
+      text-align: right;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      color: #e2a44c;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      transition: all 0.2s ease;
+    }
+
+    .ad-stage[data-layout="alt"] .tagline {
+      left: 30px;
+      right: 30px;
+      bottom: auto;
+      top: 196px;
+      text-align: left;
+      letter-spacing: 0.22em;
+    }
+
+    .url {
+      position: absolute;
+      right: 26px;
+      bottom: 16px;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.82);
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-stage" class="ad-stage" data-ad-id="ad_072" data-brand="Cointreau" data-layout="matched" data-ref="../reference_originals/cropped/ad_72.png">
+    <img class="ad-bg" src="../assets/bg_72.png" alt="Blue and amber lit smiling couple with amber liqueur bottle">
+    <div class="gradient-overlay"></div>
+
+    <div class="headline" id="hl" data-aoi="headline" data-html="true"
+         data-en="GLOW WITH<br>COINTREAU"
+         data-it="BRILLA CON<br>COINTREAU">GLOW WITH<br>COINTREAU</div>
+
+    <div class="bottle-product-aoi" id="prod" data-aoi="product"></div>
+
+    <div class="bottle-label" id="brand" data-aoi="brand">
+      <div class="c-ribbon">COINTREAU</div>
+      <div class="c-spec" data-en="Spécialité de<br>France" data-it="Spécialité de<br>France" data-html="true">Spécialité de<br>France</div>
+      <div class="c-est">Depuis 1849</div>
+      <div class="c-foot" data-en="Harmonie Subtile" data-it="Armonia Sottile">Harmonie Subtile</div>
+    </div>
+
+    <div class="tagline" id="offer" data-aoi="offer"
+         data-en="Pure spirit of orange"
+         data-it="Puro spirito d'arancia">Pure spirit of orange</div>
+
+    <div class="url" data-aoi="conditions">www.cointreau.com</div>
+  </div>
+
+  <script src="../js/ad_controls.js"></script>
+</body>
+</html>

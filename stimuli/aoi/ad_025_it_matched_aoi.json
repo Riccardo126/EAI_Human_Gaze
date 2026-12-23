@@ -1,0 +1,96 @@
+{
+  "ad_id": "ad_025",
+  "brand": "Gliss Kur",
+  "language": "it",
+  "layout": "matched",
+  "canvas_px": {
+    "width": 640,
+    "height": 795
+  },
+  "regions": [
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 36,
+        "y": 332,
+        "w": 568,
+        "h": 73.4
+      },
+      "bbox_norm": {
+        "x": 0.0563,
+        "y": 0.4176,
+        "w": 0.8875,
+        "h": 0.0923
+      },
+      "area_frac": 0.0819,
+      "char_count": 19,
+      "word_count": 3,
+      "line_count": 1,
+      "text_preview": "Felice Nuova Chioma"
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 244,
+        "y": 412,
+        "w": 152,
+        "h": 318
+      },
+      "bbox_norm": {
+        "x": 0.3812,
+        "y": 0.5182,
+        "w": 0.2375,
+        "h": 0.4
+      },
+      "area_frac": 0.095,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 266,
+        "y": 486,
+        "w": 108,
+        "h": 75.4
+      },
+      "bbox_norm": {
+        "x": 0.4156,
+        "y": 0.6113,
+        "w": 0.1688,
+        "h": 0.0948
+      },
+      "area_frac": 0.016,
+      "char_count": 55,
+      "word_count": 7,
+      "line_count": 4,
+      "text_preview": "SCHWARZKOPF GLISS KUR RIPARA CAPELLI BALSAMO RIPARATORE"
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 48,
+        "y": 758,
+        "w": 544,
+        "h": 13
+      },
+      "bbox_norm": {
+        "x": 0.075,
+        "y": 0.9535,
+        "w": 0.85,
+        "h": 0.0164
+      },
+      "area_frac": 0.0139,
+      "char_count": 52,
+      "word_count": 10,
+      "line_count": 1,
+      "text_preview": "GLISS KUR, PERCHÉ I CAPELLI NON SI RIPARANO DA SOLI."
+    }
+  ]
+}

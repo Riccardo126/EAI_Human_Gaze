@@ -1,0 +1,151 @@
+{
+  "project": "PRS09 - Does Attention Prediction Transfer Across Languages?",
+  "language_pair": ["en", "it"],
+  "dataset_source": "jpye00/AdGaze-3500",
+  "ads": [
+    {
+      "sample_id": 25,
+      "page": "right",
+      "brand": "Gliss Kur",
+      "category": "Hair care",
+      "canvas_px": [640, 795],
+      "background_asset": "assets/bg_25.png",
+      "asset_status": "ai_generated_text_free",
+      "html_file": "ads/ad_025.html",
+      "text": {
+        "headline": { "en": "Happy New Hair", "it": "Felice Nuova Chioma" },
+        "offer": {
+          "en": "Gliss Kur, because hair cannot repair itself.",
+          "it": "Gliss Kur, perché i capelli non si riparano da soli."
+        }
+      }
+    },
+    {
+      "sample_id": 72,
+      "page": "left",
+      "brand": "Cointreau",
+      "category": "Spirits",
+      "canvas_px": [640, 854],
+      "background_asset": "assets/bg_72.png",
+      "asset_status": "ai_generated_text_free",
+      "html_file": "ads/ad_072.html",
+      "text": {
+        "headline": { "en": "GLOW WITH COINTREAU", "it": "BRILLA CON COINTREAU" },
+        "offer": { "en": "Pure spirit of orange", "it": "Puro spirito d'arancia" }
+      }
+    },
+    {
+      "sample_id": 220,
+      "page": "right",
+      "brand": "Bolletje Landoogst",
+      "category": "Food / Bakery",
+      "canvas_px": [640, 763],
+      "background_asset": "assets/bg_220.png",
+      "asset_status": "ai_generated_text_free",
+      "html_file": "ads/ad_220.html",
+      "text": {
+        "headline": {
+          "en": "Oops — looks like the printer already ate the free slice! Can't blame him: Landoogst Artisan Cake is simply irresistible. Guess you'll have to grab one at the store.",
+          "it": "Ops — sembra che lo stampatore si sia già mangiato la fetta! Impossibile biasimarlo: il dolce artigianale Landoogst è semplicemente irresistibile. Tocca andare in negozio."
+        },
+        "offer": {
+          "en": "Landoogst Artisan Cake. The tastiest cake in the land.",
+          "it": "Landoogst Dolce Artigianale. Il dolce più buono del paese."
+        }
+      }
+    },
+    {
+      "sample_id": 395,
+      "page": "left",
+      "brand": "Bacardi Limón",
+      "category": "Spirits",
+      "canvas_px": [640, 834],
+      "background_asset": "assets/bg_395.png",
+      "asset_status": "ai_generated_text_free",
+      "html_file": "ads/ad_395.html",
+      "text": {
+        "headline": { "en": "LIMÓN & Orange", "it": "LIMÓN & Arancia" },
+        "conditions": {
+          "en": "BACARDÍ, LIMÓN and the Bat Device are registered trademarks of Bacardi & Company Limited.",
+          "it": "BACARDÍ, LIMÓN e il simbolo del pipistrello sono marchi registrati di Bacardi & Company Limited."
+        }
+      }
+    },
+    {
+      "sample_id": 550,
+      "page": "right",
+      "brand": "Sony Ericsson",
+      "category": "Electronics",
+      "canvas_px": [640, 871],
+      "background_asset": "assets/bg_550.png",
+      "asset_status": "ai_generated_text_free",
+      "html_file": "ads/ad_550.html",
+      "text": {
+        "headline": {
+          "en": "No hands. No wires. No fines. With color.",
+          "it": "Senza mani. Senza fili. Senza multe. A colori."
+        },
+        "offer_title": {
+          "en": "The new Ericsson T68. With Bluetooth!",
+          "it": "Il nuovo Ericsson T68. Con Bluetooth!"
+        }
+      }
+    },
+    {
+      "sample_id": 1220,
+      "page": "right",
+      "brand": "Intel",
+      "category": "Technology",
+      "canvas_px": [640, 857],
+      "background_asset": "assets/bg_1220_badge.png",
+      "asset_status": "ai_generated_text_free",
+      "html_file": "ads/ad_1220.html",
+      "text": {
+        "headline": {
+          "en": "A special design for life on the go.",
+          "it": "Un design speciale per chi è in viaggio."
+        }
+      }
+    },
+    {
+      "sample_id": 2200,
+      "page": "right",
+      "brand": "L'Oréal Paris",
+      "category": "Cosmetics",
+      "canvas_px": [640, 795],
+      "background_asset": "assets/bg_2200.png",
+      "asset_status": "ai_generated_text_free",
+      "html_file": "ads/ad_2200.html",
+      "text": {
+        "headline": {
+          "en": "8 HOURS WITHOUT TOUCH-UPS / WITHOUT DRYING OUT",
+          "it": "8 ORE SENZA RITOCCO / SENZA SECCHEZZA"
+        },
+        "slogan": {
+          "en": "Because you're worth it.",
+          "it": "Perché tu vali."
+        }
+      }
+    },
+    {
+      "sample_id": 2800,
+      "page": "right",
+      "brand": "Lexus SC430",
+      "category": "Automotive",
+      "canvas_px": [640, 852],
+      "background_asset": "assets/bg_2800.png",
+      "asset_status": "ai_generated_text_free",
+      "html_file": "ads/ad_2800.html",
+      "text": {
+        "headline": {
+          "en": "Every Lexus is an experience.",
+          "it": "Ogni Lexus è un'esperienza."
+        },
+        "offer": {
+          "en": "Lexus SC430 from € 101,250.- / Lease from € 1,935.- per month.",
+          "it": "Lexus SC430 da € 101.250.- / Canone leasing da € 1.935.- al mese."
+        }
+      }
+    }
+  ]
+}

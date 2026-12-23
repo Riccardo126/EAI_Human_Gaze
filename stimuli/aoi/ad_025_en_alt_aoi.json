@@ -1,0 +1,96 @@
+{
+  "ad_id": "ad_025",
+  "brand": "Gliss Kur",
+  "language": "en",
+  "layout": "alt",
+  "canvas_px": {
+    "width": 640,
+    "height": 795
+  },
+  "regions": [
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 36,
+        "y": 118,
+        "w": 568,
+        "h": 67
+      },
+      "bbox_norm": {
+        "x": 0.0563,
+        "y": 0.1484,
+        "w": 0.8875,
+        "h": 0.0843
+      },
+      "area_frac": 0.0748,
+      "char_count": 14,
+      "word_count": 3,
+      "line_count": 1,
+      "text_preview": "Happy New Hair"
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 244,
+        "y": 412,
+        "w": 152,
+        "h": 318
+      },
+      "bbox_norm": {
+        "x": 0.3812,
+        "y": 0.5182,
+        "w": 0.2375,
+        "h": 0.4
+      },
+      "area_frac": 0.095,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 266,
+        "y": 486,
+        "w": 108,
+        "h": 75.4
+      },
+      "bbox_norm": {
+        "x": 0.4156,
+        "y": 0.6113,
+        "w": 0.1688,
+        "h": 0.0948
+      },
+      "area_frac": 0.016,
+      "char_count": 52,
+      "word_count": 8,
+      "line_count": 4,
+      "text_preview": "SCHWARZKOPF GLISS KUR HAIR REPAIR DIRECT REPAIR BALM"
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 48,
+        "y": 742,
+        "w": 544,
+        "h": 24
+      },
+      "bbox_norm": {
+        "x": 0.075,
+        "y": 0.9333,
+        "w": 0.85,
+        "h": 0.0302
+      },
+      "area_frac": 0.0257,
+      "char_count": 45,
+      "word_count": 7,
+      "line_count": 2,
+      "text_preview": "GLISS KUR, BECAUSE HAIR CANNOT REPAIR ITSELF."
+    }
+  ]
+}

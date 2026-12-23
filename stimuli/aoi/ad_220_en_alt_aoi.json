@@ -1,0 +1,96 @@
+{
+  "ad_id": "ad_220",
+  "brand": "Bolletje Landoogst",
+  "language": "en",
+  "layout": "alt",
+  "canvas_px": {
+    "width": 640,
+    "height": 763
+  },
+  "regions": [
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 36,
+        "y": 72,
+        "w": 248,
+        "h": 94.4
+      },
+      "bbox_norm": {
+        "x": 0.0563,
+        "y": 0.0944,
+        "w": 0.3875,
+        "h": 0.1237
+      },
+      "area_frac": 0.0479,
+      "char_count": 165,
+      "word_count": 29,
+      "line_count": 6,
+      "text_preview": "Oops — looks like the printer already ate the free slice! Can't blame him: Landoogst Artisan Cake is simply irresistible"
+    },
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 28,
+        "y": 449,
+        "w": 584,
+        "h": 230
+      },
+      "bbox_norm": {
+        "x": 0.0437,
+        "y": 0.5885,
+        "w": 0.9125,
+        "h": 0.3014
+      },
+      "area_frac": 0.2751,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 26,
+        "y": 32,
+        "w": 588,
+        "h": 18.8
+      },
+      "bbox_norm": {
+        "x": 0.0406,
+        "y": 0.0419,
+        "w": 0.9187,
+        "h": 0.0246
+      },
+      "area_frac": 0.0226,
+      "char_count": 54,
+      "word_count": 9,
+      "line_count": 1,
+      "text_preview": "Landoogst Artisan Cake. The tastiest cake in the land."
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 496,
+        "y": 710,
+        "w": 122,
+        "h": 39
+      },
+      "bbox_norm": {
+        "x": 0.775,
+        "y": 0.9305,
+        "w": 0.1906,
+        "h": 0.0511
+      },
+      "area_frac": 0.0097,
+      "char_count": 17,
+      "word_count": 4,
+      "line_count": 2,
+      "text_preview": "I want B Bolletje"
+    }
+  ]
+}

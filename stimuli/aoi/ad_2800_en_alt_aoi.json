@@ -1,0 +1,117 @@
+{
+  "ad_id": "ad_2800",
+  "brand": "Lexus SC430",
+  "language": "en",
+  "layout": "alt",
+  "canvas_px": {
+    "width": 640,
+    "height": 852
+  },
+  "regions": [
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 72,
+        "y": 236,
+        "w": 492,
+        "h": 274
+      },
+      "bbox_norm": {
+        "x": 0.1125,
+        "y": 0.277,
+        "w": 0.7688,
+        "h": 0.3216
+      },
+      "area_frac": 0.2472,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 28,
+        "y": 598,
+        "w": 584,
+        "h": 30
+      },
+      "bbox_norm": {
+        "x": 0.0437,
+        "y": 0.7019,
+        "w": 0.9125,
+        "h": 0.0352
+      },
+      "area_frac": 0.0321,
+      "char_count": 29,
+      "word_count": 5,
+      "line_count": 1,
+      "text_preview": "EVERY LEXUS IS AN EXPERIENCE."
+    },
+    {
+      "region": "offer",
+      "id": "offer",
+      "bbox_px": {
+        "x": 316,
+        "y": 58,
+        "w": 300,
+        "h": 139.5
+      },
+      "bbox_norm": {
+        "x": 0.4938,
+        "y": 0.0681,
+        "w": 0.4688,
+        "h": 0.1637
+      },
+      "area_frac": 0.0767,
+      "char_count": 148,
+      "word_count": 29,
+      "line_count": 7,
+      "text_preview": "LEXUS SC430. A CABRIO & A COUPÉ. Lexus SC430 from € 101,250.- Lease price from € 1,935.- per month. Lexus range from € 3"
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 338,
+        "y": 696,
+        "w": 302,
+        "h": 36
+      },
+      "bbox_norm": {
+        "x": 0.5281,
+        "y": 0.8169,
+        "w": 0.4719,
+        "h": 0.0423
+      },
+      "area_frac": 0.0199,
+      "char_count": 27,
+      "word_count": 5,
+      "line_count": 2,
+      "text_preview": "The Art of Perfection LEXUS"
+    },
+    {
+      "region": "conditions",
+      "id": "cond",
+      "bbox_px": {
+        "x": 24,
+        "y": 809.3,
+        "w": 592,
+        "h": 22.7
+      },
+      "bbox_norm": {
+        "x": 0.0375,
+        "y": 0.9499,
+        "w": 0.925,
+        "h": 0.0266
+      },
+      "area_frac": 0.0246,
+      "char_count": 284,
+      "word_count": 44,
+      "line_count": 2,
+      "text_preview": "Prices include VAT, exclude delivery costs and disposal fee. Lease prices (Lexus Lease) based on full operational lease,"
+    }
+  ]
+}

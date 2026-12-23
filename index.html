@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PRS09 — Editable AdGaze-3500 Ads (EN / IT)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #14161b;
+      color: #f1f5f9;
+      padding: 32px 28px 60px;
+      line-height: 1.5;
+    }
+    header {
+      max-width: 1280px;
+      margin: 0 auto 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 18px;
+    }
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 4px;
+      max-width: 720px;
+    }
+    .grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1c1f26;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(79,140,255,0.6);
+    }
+    .thumb {
+      position: relative;
+      height: 280px;
+      background: #0d0f13;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.92;
+    }
+    .thumb .svg-preview {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      color: #1f4c9c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      gap: 8px;
+    }
+    .status-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .pill-gen { background: rgba(16, 185, 129, 0.88); color: #fff; }
+    .pill-svg { background: rgba(59, 130, 246, 0.9); color: #fff; }
+    .pill-temp { background: rgba(245, 158, 11, 0.92); color: #111; }
+
+    .body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .body h2 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .body .meta {
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .links {
+      margin-top: auto;
+      padding-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .links a {
+      text-decoration: none;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.07);
+      color: #e2e8f0;
+      transition: background 0.12s ease;
+    }
+    .links a:hover {
+      background: #4f8cff;
+      color: #fff;
+    }
+    .links a.primary {
+      grid-column: span 2;
+      background: #2563eb;
+      color: #fff;
+    }
+    .links a.primary:hover {
+      background: #3b82f6;
+    }
+    footer {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      padding: 14px 18px;
+      background: #1c1f26;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    footer code {
+      background: rgba(255,255,255,0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>[PRS09] Editable AdGaze-3500 Ads — Italian &amp; English</h1>
+      <p>8 recreated HTML advertisements with matched EN/IT layouts, alternate controlled layouts, semantic AOI region annotations (brand, product, headline, offer, conditions), and live text-metric JSON export.</p>
+    </div>
+    <a href="experiment/runner.html" style="text-decoration:none;background:#2563eb;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap;">Launch Eye-Tracking Runner &rarr;</a>
+  </header>
+
+  <main class="grid">
+    <div class="card">
+      <div class="thumb">
+        <img src="assets/bg_25.png" alt="Gliss Kur">
+        <span class="status-pill pill-gen">AI Generated</span>
+      </div>
+      <div class="body">
+        <h2>#25 — Gliss Kur</h2>
+        <div class="meta">Hair care · Right page · 640×795</div>
+        <div class="links">
+          <a class="primary" href="ads/ad_025.html">Open Editor (EN / IT)</a>
+          <a href="ads/ad_025.html?clean=1&lang=en&layout=matched">Clean EN</a>
+          <a href="ads/ad_025.html?clean=1&lang=it&layout=matched">Clean IT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <img src="assets/bg_72.png" alt="Cointreau">
+        <span class="status-pill pill-gen">AI Generated</span>
+      </div>
+      <div class="body">
+        <h2>#72 — Cointreau</h2>
+        <div class="meta">Spirits · Left page · 640×854</div>
+        <div class="links">
+          <a class="primary" href="ads/ad_072.html">Open Editor (EN / IT)</a>
+          <a href="ads/ad_072.html?clean=1&lang=en&layout=matched">Clean EN</a>
+          <a href="ads/ad_072.html?clean=1&lang=it&layout=matched">Clean IT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <img src="assets/bg_220.png" alt="Bolletje Landoogst">
+        <span class="status-pill pill-gen">AI Generated</span>
+      </div>
+      <div class="body">
+        <h2>#220 (Right) — Bolletje Landoogst</h2>
+        <div class="meta">Food / Bakery · Right page · 640×763</div>
+        <div class="links">
+          <a class="primary" href="ads/ad_220.html">Open Editor (EN / IT)</a>
+          <a href="ads/ad_220.html?clean=1&lang=en&layout=matched">Clean EN</a>
+          <a href="ads/ad_220.html?clean=1&lang=it&layout=matched">Clean IT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <img src="assets/bg_395.png" alt="Bacardi Limón">
+        <span class="status-pill pill-gen">AI Generated</span>
+      </div>
+      <div class="body">
+        <h2>#395 — Bacardi Limón &amp; Orange</h2>
+        <div class="meta">Spirits · Left page · 640×834</div>
+        <div class="links">
+          <a class="primary" href="ads/ad_395.html">Open Editor (EN / IT)</a>
+          <a href="ads/ad_395.html?clean=1&lang=en&layout=matched">Clean EN</a>
+          <a href="ads/ad_395.html?clean=1&lang=it&layout=matched">Clean IT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <img src="assets/bg_550.png" alt="Sony Ericsson T68">
+        <span class="status-pill pill-gen">AI Generated</span>
+      </div>
+      <div class="body">
+        <h2>#550 — Sony Ericsson T68</h2>
+        <div class="meta">Electronics · Right page · 640×871</div>
+        <div class="links">
+          <a class="primary" href="ads/ad_550.html">Open Editor (EN / IT)</a>
+          <a href="ads/ad_550.html?clean=1&lang=en&layout=matched">Clean EN</a>
+          <a href="ads/ad_550.html?clean=1&lang=it&layout=matched">Clean IT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb" style="background:#ffffff;display:flex;align-items:center;justify-content:center;padding:20px;">
+        <img src="assets/bg_1220_badge.png" alt="Intel Pentium 4 M badge" style="object-fit:contain;">
+        <span class="status-pill pill-gen">AI Generated</span>
+      </div>
+      <div class="body">
+        <h2>#1220 — Intel Pentium 4 - M</h2>
+        <div class="meta">Technology · Right page · 640×857</div>
+        <div class="links">
+          <a class="primary" href="ads/ad_1220.html">Open Editor (EN / IT)</a>
+          <a href="ads/ad_1220.html?clean=1&lang=en&layout=matched">Clean EN</a>
+          <a href="ads/ad_1220.html?clean=1&lang=it&layout=matched">Clean IT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <img src="assets/bg_2200.png" alt="L'Oréal Paris Invincible">
+        <span class="status-pill pill-gen">AI Generated</span>
+      </div>
+      <div class="body">
+        <h2>#2200 — L'Oréal Paris Invincible</h2>
+        <div class="meta">Cosmetics · Right page · 640×795</div>
+        <div class="links">
+          <a class="primary" href="ads/ad_2200.html">Open Editor (EN / IT)</a>
+          <a href="ads/ad_2200.html?clean=1&lang=en&layout=matched">Clean EN</a>
+          <a href="ads/ad_2200.html?clean=1&lang=it&layout=matched">Clean IT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <img src="assets/bg_2800.png" alt="Lexus SC430">
+        <span class="status-pill pill-gen">AI Generated</span>
+      </div>
+      <div class="body">
+        <h2>#2800 — Lexus SC430</h2>
+        <div class="meta">Automotive · Right page · 640×852</div>
+        <div class="links">
+          <a class="primary" href="ads/ad_2800.html">Open Editor (EN / IT)</a>
+          <a href="ads/ad_2800.html?clean=1&lang=en&layout=matched">Clean EN</a>
+          <a href="ads/ad_2800.html?clean=1&lang=it&layout=matched">Clean IT</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Image Asset Note:</strong> All 8 ads (<code>25, 72, 220, 395, 550, 1220, 2200, 2800</code>) now use newly AI-generated text-free visual plates with editable HTML typography overlaid.
+  </footer>
+</body>
+</html>

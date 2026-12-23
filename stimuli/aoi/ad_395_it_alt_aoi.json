@@ -1,0 +1,96 @@
+{
+  "ad_id": "ad_395",
+  "brand": "Bacardi Limón",
+  "language": "it",
+  "layout": "alt",
+  "canvas_px": {
+    "width": 640,
+    "height": 834
+  },
+  "regions": [
+    {
+      "region": "product",
+      "id": "prod",
+      "bbox_px": {
+        "x": 332,
+        "y": 150,
+        "w": 96,
+        "h": 152
+      },
+      "bbox_norm": {
+        "x": 0.5188,
+        "y": 0.1799,
+        "w": 0.15,
+        "h": 0.1823
+      },
+      "area_frac": 0.0273,
+      "char_count": 0,
+      "word_count": 0,
+      "line_count": 0,
+      "text_preview": ""
+    },
+    {
+      "region": "brand",
+      "id": "brand",
+      "bbox_px": {
+        "x": 24,
+        "y": 24,
+        "w": 148.4,
+        "h": 24
+      },
+      "bbox_norm": {
+        "x": 0.0375,
+        "y": 0.0288,
+        "w": 0.2319,
+        "h": 0.0288
+      },
+      "area_frac": 0.0067,
+      "char_count": 13,
+      "word_count": 2,
+      "line_count": 2,
+      "text_preview": "BACARDÍ LIMÓN"
+    },
+    {
+      "region": "headline",
+      "id": "hl",
+      "bbox_px": {
+        "x": 26,
+        "y": 636.8,
+        "w": 300,
+        "h": 153.2
+      },
+      "bbox_norm": {
+        "x": 0.0406,
+        "y": 0.7635,
+        "w": 0.4688,
+        "h": 0.1837
+      },
+      "area_frac": 0.0861,
+      "char_count": 15,
+      "word_count": 3,
+      "line_count": 8,
+      "text_preview": "LIMÓN & Arancia"
+    },
+    {
+      "region": "conditions",
+      "id": "cond",
+      "bbox_px": {
+        "x": 620,
+        "y": 32,
+        "w": 10,
+        "h": 445.1
+      },
+      "bbox_norm": {
+        "x": 0.9688,
+        "y": 0.0384,
+        "w": 0.0156,
+        "h": 0.5337
+      },
+      "area_frac": 0.0083,
+      "char_count": 96,
+      "word_count": 15,
+      "line_count": 44,
+      "text_preview": "BACARDÍ, LIMÓN e il simbolo del pipistrello sono marchi registrati di Bacardi & Company Limited."
+    }
+  ]
+}

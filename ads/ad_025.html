@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ad 25 — Gliss Kur (EN / IT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ad_base.css">
+  <style>
+    .ad-stage {
+      width: 640px;
+      height: 795px;
+      background: #1c0c08;
+    }
+
+    /* Subtle dark vignette for crisp white script contrast */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 44%, rgba(20, 8, 4, 0.22) 0%, rgba(12, 4, 2, 0.58) 100%);
+      pointer-events: none;
+    }
+
+    .headline {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      top: 332px;
+      text-align: center;
+      font-family: "Great Vibes", "Snell Roundhand", "Brush Script MT", cursive;
+      font-size: 68px;
+      line-height: 1.08;
+      color: #fbf7f2;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    /* Alternate controlled layout: shift headline higher & slightly tighter */
+    .ad-stage[data-layout="alt"] .headline {
+      top: 118px;
+      font-size: 62px;
+    }
+
+    .tube-product-aoi {
+      position: absolute;
+      left: 244px;
+      top: 412px;
+      width: 152px;
+      height: 318px;
+      pointer-events: none;
+    }
+
+    /* Crisp label overlay printed onto the blank white tube */
+    .tube-label {
+      position: absolute;
+      left: 266px;
+      top: 486px;
+      width: 108px;
+      text-align: center;
+      font-family: "Montserrat", Arial, sans-serif;
+      color: #1d1d1f;
+      pointer-events: auto;
+    }
+    .tube-label .brand-mini {
+      font-size: 7px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 4px;
+    }
+    .tube-label .brand-main {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+      color: #141414;
+    }
+    .tube-label .product-line {
+      margin-top: 8px;
+      background: #9f2d22;
+      color: #fff;
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 4px;
+      text-transform: uppercase;
+      border-radius: 1px;
+    }
+    .tube-label .sub {
+      margin-top: 6px;
+      font-size: 5.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #333;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 24px;
+      text-align: center;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 250, 245, 0.92);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      transition: all 0.2s ease;
+    }
+
+    .ad-stage[data-layout="alt"] .tagline {
+      bottom: auto;
+      top: 742px;
+      font-size: 11.5px;
+      background: rgba(18, 6, 4, 0.45);
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-stage" class="ad-stage" data-ad-id="ad_025" data-brand="Gliss Kur" data-layout="matched" data-ref="../reference_originals/cropped/ad_25.png">
+    <img class="ad-bg" src="../assets/bg_25.png" alt="Glossy auburn hair with white and gold cosmetic tube">
+    <div class="vignette"></div>
+
+    <div class="headline" id="hl" data-aoi="headline"
+         data-en="Happy New Hair"
+         data-it="Felice Nuova Chioma">Happy New Hair</div>
+
+    <div class="tube-product-aoi" id="prod" data-aoi="product"></div>
+
+    <div class="tube-label" id="brand" data-aoi="brand">
+      <div class="brand-mini">Schwarzkopf</div>
+      <div class="brand-main">GLISS<br>KUR</div>
+      <div class="product-line" data-en="Hair Repair" data-it="Ripara Capelli">Hair Repair</div>
+      <div class="sub" data-en="Direct Repair Balm" data-it="Balsamo Riparatore">Direct Repair Balm</div>
+    </div>
+
+    <div class="tagline" id="offer" data-aoi="offer"
+         data-en="Gliss Kur, because hair cannot repair itself."
+         data-it="Gliss Kur, perché i capelli non si riparano da soli.">Gliss Kur, because hair cannot repair itself.</div>
+  </div>
+
+  <script src="../js/ad_controls.js"></script>
+</body>
+</html>
