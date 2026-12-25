@@ -1,4 +1,4 @@
-/* Shared interactive controls & AOI measurement exporter for PRS09 ads */
+/* Shared interactive controls & AOI measurement exporter for Attention Prediction Transfer Across Languages ads */
 (function () {
   const params = new URLSearchParams(window.location.search);
   const initialLang = params.get("lang") === "it" ? "it" : "en";

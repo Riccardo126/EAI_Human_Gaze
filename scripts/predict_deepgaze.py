@@ -1,5 +1,5 @@
 """
-Run DeepGaze IIE on all 32 PRS09 stimuli and aggregate fixation density per AOI.
+Run DeepGaze IIE on all 32 Attention Prediction Transfer Across Languages stimuli and aggregate fixation density per AOI.
 Works cleanly on CPU (default for AMD/Windows) or CUDA GPU automatically.
 
 Requirements:

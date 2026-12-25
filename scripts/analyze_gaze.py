@@ -1,5 +1,5 @@
 """
-Analyze eye-tracking fixations mapped to PRS09 AOI regions.
+Analyze eye-tracking fixations mapped to Attention Prediction Transfer Across Languages AOI regions.
 
 Inputs:
   --session   Path to participant session JSON exported by experiment/runner.html
@@ -140,7 +140,7 @@ def analyze_session(session: dict, fixations_by_trial: dict, min_valid: float):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compute PRS09 AOI gaze metrics from fixations.")
+    parser = argparse.ArgumentParser(description="Compute Attention Prediction Transfer Across Languages AOI gaze metrics from fixations.")
     parser.add_argument("--session", required=True, help="Session JSON file or directory of *_session.json")
     parser.add_argument("--fixations", required=True, help="CSV of fixations (participant_id,trial_index,x_px,y_px,duration_ms[,timestamp_ms])")
     parser.add_argument("--out", default=str(ROOT / "experiment" / "gaze_metrics.csv"))

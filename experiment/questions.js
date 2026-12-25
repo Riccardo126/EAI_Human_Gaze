@@ -1,4 +1,4 @@
-// Bilingual (EN / IT) comprehension questions for all 8 PRS09 ads.
+// Bilingual (EN / IT) comprehension questions for all 8 Attention Prediction Transfer Across Languages ads.
 // Each participant sees the question in the same language as the ad they just viewed.
 window.AD_QUESTIONS = {
   ad_025: {

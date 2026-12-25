@@ -1,0 +1,8 @@
+# Participant video recordings & session logs (privacy / large binary files)
+recordings/
+
+# Local model weights & virtual environments
+models/
+.venv-gaze/
+__pycache__/
+*.pyc

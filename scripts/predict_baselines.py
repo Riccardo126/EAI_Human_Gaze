@@ -1,5 +1,5 @@
 """
-PRS09 Section 3 Baselines:
+Attention Prediction Transfer Across Languages — Section 3 Baselines:
   1. area_pos       : region area_frac + center proximity heuristic (pure layout)
   2. area_pos_typo  : area_pos + rendered text length & line count (typography-aware)
 

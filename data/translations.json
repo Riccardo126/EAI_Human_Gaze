@@ -1,5 +1,5 @@
 {
-  "project": "PRS09 - Does Attention Prediction Transfer Across Languages?",
+  "project": "Attention Prediction Transfer Across Languages",
   "language_pair": ["en", "it"],
   "dataset_source": "jpye00/AdGaze-3500",
   "ads": [

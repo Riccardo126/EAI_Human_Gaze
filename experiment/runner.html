@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>PRS09 — Bilingual Eye-Tracking Experiment Runner</title>
+  <title>Attention Prediction Transfer Across Languages — Experiment Runner</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -222,14 +222,107 @@
       border-radius: 50%;
       background: currentColor;
     }
+
+    /* Subtle live recording indicator dot */
+    #rec-dot {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1000;
+      transition: opacity 0.2s ease;
+    }
+    #rec-dot.active {
+      opacity: 0.85;
+      animation: rec-pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes rec-pulse {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Calibration screen */
+    #screen-calibration {
+      background: #1c1f24;
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+    }
+    #cal-banner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      max-width: 460px;
+      background: rgba(37, 41, 50, 0.92);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 24px 28px;
+      z-index: 20;
+    }
+    #cal-banner h2 { margin-bottom: 8px; }
+    #cal-banner p { color: #cbd5e1; font-size: 13.5px; line-height: 1.5; margin-bottom: 16px; }
+    #cal-dot {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
+      border-radius: 50%;
+      border: 3px solid #60a5fa;
+      background: rgba(96, 165, 250, 0.2);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 30;
+    }
+    #cal-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f8fafc;
+    }
+    #cal-dot.validation {
+      border-color: #34d399;
+      background: rgba(52, 211, 153, 0.2);
+    }
+    #cal-dot.shrink {
+      animation: cal-shrink var(--dot-ms, 1400ms) linear forwards;
+    }
+    @keyframes cal-shrink {
+      0% { transform: scale(1.25); }
+      100% { transform: scale(0.75); }
+    }
+    #cal-progress {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: #94a3b8;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: none;
+      z-index: 25;
+    }
   </style>
 </head>
 <body>
+  <div id="rec-dot" title="Recording webcam video"></div>
 
   <!-- 1. INTAKE & COUNTERBALANCING FORM -->
   <section id="screen-intake" class="screen active">
     <div class="card">
-      <h1>PRS09 — Eye-Tracking Study</h1>
+      <h1>Attention Prediction Transfer Across Languages</h1>
       <p class="sub">
         Counterbalanced bilingual experiment (Italian &amp; English). Each participant sees all 8 ads
         <strong>once only</strong>, balanced across languages and layouts via 4-participant Latin-square rotation.
@@ -241,8 +334,8 @@
           <input id="pid" value="P01" required>
         </div>
         <div class="field">
-          <label for="group">Rotation Group (auto from ID, or override)</label>
-          <select id="group">
+          <label for="group">Rotation Group (auto from Participant ID)</label>
+          <select id="group" disabled style="opacity:0.85;cursor:not-allowed;">
             <option value="0">Group 0 (EN first)</option>
             <option value="1">Group 1 (IT first)</option>
             <option value="2">Group 2 (EN first)</option>
@@ -367,11 +460,29 @@
         <li>Try to keep your head steady during the viewing phase.</li>
       </ul>
       <div id="plan-preview" class="note"></div>
+      <div id="rec-status-note" class="note" style="margin-top:8px;"></div>
       <div class="btn-row">
-        <button id="btn-begin">Begin Experiment</button>
+        <button id="btn-begin">Start Calibration &amp; Experiment</button>
+        <button class="secondary" id="btn-skip-cal">Skip Calibration</button>
         <button class="secondary" id="btn-back-intake">Back</button>
       </div>
     </div>
+  </section>
+
+  <!-- 2b. 9-POINT CALIBRATION + 5-POINT VALIDATION -->
+  <section id="screen-calibration" class="screen">
+    <div id="cal-banner">
+      <h2 id="cal-title">Gaze Calibration</h2>
+      <p id="cal-desc">
+        Follow each dot with your <strong>eyes</strong> while keeping your head steady.
+        You will see <strong>9 calibration dots</strong> (blue) followed by <strong>5 check dots</strong> (green).
+      </p>
+      <div class="btn-row" style="justify-content:center;margin-top:8px;">
+        <button id="btn-cal-go">Begin Calibration</button>
+      </div>
+    </div>
+    <div id="cal-dot"></div>
+    <div id="cal-progress"></div>
   </section>
 
   <!-- 3. FIXATION CROSS -->
@@ -405,6 +516,7 @@
         <tbody id="done-tbody"></tbody>
       </table>
       <div class="btn-row">
+        <button id="btn-dl-video" style="background:#059669;display:none;">Download Video Recording</button>
         <button id="btn-dl-json">Download Session JSON</button>
         <button class="secondary" id="btn-dl-csv">Download Trial Log CSV</button>
         <button class="secondary" id="btn-restart">New Participant</button>
@@ -437,9 +549,13 @@
       return (parseInt(m[1], 10) - 1 + 4000) % 4;
     }
 
-    document.getElementById("pid").addEventListener("input", (e) => {
-      document.getElementById("group").value = String(autoGroupFromPid(e.target.value));
-    });
+    function syncGroupFromPid() {
+      const pidVal = document.getElementById("pid").value;
+      document.getElementById("group").value = String(autoGroupFromPid(pidVal));
+    }
+
+    document.getElementById("pid").addEventListener("input", syncGroupFromPid);
+    syncGroupFromPid();
 
     document.getElementById("btn-fullscreen").addEventListener("click", () => {
       if (!document.fullscreenElement) {
@@ -462,6 +578,124 @@
     let camMirrored = true;
     let fpsTimer = null;
     let lastCapDeviceId = null;
+
+    // --- Automatic MediaRecorder video capture ---
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordedBlob = null;
+    let recordedMime = "";
+    let recordedFilename = "";
+    let recStartEpoch = null;
+    let recStartPerf = null;
+
+    function pickRecorderMimeType() {
+      if (typeof MediaRecorder === "undefined") return "";
+      const candidates = [
+        "video/webm;codecs=vp9",
+        "video/webm;codecs=vp8",
+        "video/webm",
+        "video/mp4"
+      ];
+      for (const mime of candidates) {
+        if (MediaRecorder.isTypeSupported(mime)) return mime;
+      }
+      return "";
+    }
+
+    function fileExtForMime(mime) {
+      if (mime && mime.includes("mp4")) return "mp4";
+      return "webm";
+    }
+
+    function startRecording() {
+      recordedChunks = [];
+      recordedBlob = null;
+      recStartEpoch = null;
+      recStartPerf = null;
+      recordedMime = "";
+      recordedFilename = "";
+
+      if (!camStream || !camStream.active) {
+        session.recording = { recorded: false, reason: "no_camera_stream" };
+        return;
+      }
+      if (typeof MediaRecorder === "undefined") {
+        session.recording = { recorded: false, reason: "mediarecorder_unsupported" };
+        return;
+      }
+
+      const track = camStream.getVideoTracks()[0];
+      const settings = (track && track.getSettings) ? track.getSettings() : {};
+      const mimeType = pickRecorderMimeType();
+      const options = { videoBitsPerSecond: 4000000 };
+      if (mimeType) options.mimeType = mimeType;
+
+      try {
+        mediaRecorder = new MediaRecorder(camStream, options);
+      } catch (err) {
+        session.recording = { recorded: false, reason: `recorder_init_failed: ${err.message}` };
+        mediaRecorder = null;
+        return;
+      }
+
+      recordedMime = mediaRecorder.mimeType || mimeType || "video/webm";
+      const ext = fileExtForMime(recordedMime);
+      recordedFilename = `${session.participant_id}_g${session.rotation_group}_video.${ext}`;
+
+      session.recording = {
+        recorded: true,
+        filename: recordedFilename,
+        mime_type: recordedMime,
+        width: settings.width || null,
+        height: settings.height || null,
+        frame_rate: settings.frameRate ? Math.round(settings.frameRate) : null,
+        recording_start_epoch_ms: null,
+        recording_stop_epoch_ms: null,
+        duration_ms: null,
+        bytes: null
+      };
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+      };
+      mediaRecorder.onstart = () => {
+        recStartEpoch = Date.now();
+        recStartPerf = performance.now();
+        session.recording.recording_start_epoch_ms = recStartEpoch;
+        document.getElementById("rec-dot").classList.add("active");
+      };
+
+      recStartEpoch = Date.now();
+      recStartPerf = performance.now();
+      session.recording.recording_start_epoch_ms = recStartEpoch;
+      mediaRecorder.start(1000);
+      document.getElementById("rec-dot").classList.add("active");
+    }
+
+    function stopRecording() {
+      document.getElementById("rec-dot").classList.remove("active");
+      if (!mediaRecorder || mediaRecorder.state === "inactive") {
+        stopCamera();
+        return Promise.resolve(null);
+      }
+      return new Promise((resolve) => {
+        const mr = mediaRecorder;
+        mr.onstop = () => {
+          const stopEpoch = Date.now();
+          const stopPerf = performance.now();
+          recordedBlob = new Blob(recordedChunks, { type: recordedMime || "video/webm" });
+          if (session && session.recording) {
+            session.recording.recording_stop_epoch_ms = stopEpoch;
+            session.recording.duration_ms = recStartPerf !== null ? +(stopPerf - recStartPerf).toFixed(1) : null;
+            session.recording.bytes = recordedBlob.size;
+          }
+          mediaRecorder = null;
+          stopCamera();
+          resolve(recordedBlob);
+        };
+        mr.stop();
+      });
+    }
 
     function updateSupportedPresets(track, selectedValue) {
       const sel = document.getElementById("cam-preset");
@@ -616,7 +850,8 @@
       show("screen-intake");
     });
     document.getElementById("btn-cam-next").addEventListener("click", () => {
-      stopCamera();
+      // Keep camStream alive so recording can start automatically on Begin
+      if (fpsTimer) { clearInterval(fpsTimer); fpsTimer = null; }
       document.getElementById("btn-to-instructions").click();
     });
 
@@ -640,7 +875,8 @@
 
     document.getElementById("btn-to-instructions").addEventListener("click", () => {
       const pid = document.getElementById("pid").value.trim() || "P01";
-      const group = parseInt(document.getElementById("group").value, 10);
+      const group = autoGroupFromPid(pid);
+      document.getElementById("group").value = String(group);
       const exposureMs = parseInt(document.getElementById("exposure-ms").value, 10) || 6000;
       const fixMs = parseInt(document.getElementById("fix-ms").value, 10) || 1000;
 
@@ -649,6 +885,21 @@
       document.getElementById("plan-preview").innerHTML =
         `<strong>Experimenter check (${pid}, Group ${group}):</strong> ` +
         trials.map(t => `<code>${t.ad_id.replace("ad_","#")}:${t.lang.toUpperCase()}-${t.layout[0]}</code>`).join(" · ");
+
+      const recNote = document.getElementById("rec-status-note");
+      if (camStream && camStream.active) {
+        const track = camStream.getVideoTracks()[0];
+        const s = (track && track.getSettings) ? track.getSettings() : {};
+        const dims = (s.width && s.height) ? `${s.width}×${s.height}` : "active";
+        const fps = s.frameRate ? ` @ ${Math.round(s.frameRate)} fps` : "";
+        recNote.style.borderColor = "rgba(16,185,129,0.4)";
+        recNote.style.background = "rgba(16,185,129,0.12)";
+        recNote.innerHTML = `<strong>Video recording armed:</strong> Camera (${dims}${fps}) will record automatically when you click <em>Begin Experiment</em> and stop at session end.`;
+      } else {
+        recNote.style.borderColor = "rgba(245,158,11,0.4)";
+        recNote.style.background = "rgba(245,158,11,0.12)";
+        recNote.innerHTML = `<strong>No webcam active:</strong> Behavioral data only will be saved. Go <em>Back &rarr; Camera Setup Check</em> if you want automatic video recording.`;
+      }
 
       session = {
         participant_id: pid,
@@ -668,8 +919,118 @@
 
     document.getElementById("btn-back-intake").addEventListener("click", () => show("screen-intake"));
 
+    // --- 9-point calibration + 5-point validation ---
+    const CAL_DOT_MS = 1400;
+    const CAL_SETTLE_MS = 400;
+    const CAL_GAP_MS = 200;
+    const CAL_GRID = [
+      [0.15, 0.15], [0.50, 0.15], [0.85, 0.15],
+      [0.15, 0.50], [0.50, 0.50], [0.85, 0.50],
+      [0.15, 0.85], [0.50, 0.85], [0.85, 0.85],
+    ];
+    const VAL_GRID = [
+      [0.30, 0.30], [0.70, 0.30],
+      [0.50, 0.50],
+      [0.30, 0.70], [0.70, 0.70],
+    ];
+
+    function waitMs(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function runDotSequence(points, label, isValidation) {
+      const dot = document.getElementById("cal-dot");
+      const prog = document.getElementById("cal-progress");
+      dot.classList.toggle("validation", isValidation);
+      dot.style.setProperty("--dot-ms", `${CAL_DOT_MS}ms`);
+      prog.style.display = "block";
+      const records = [];
+
+      for (let i = 0; i < points.length; i++) {
+        const [xn, yn] = points[i];
+        const xp = +(xn * window.innerWidth).toFixed(1);
+        const yp = +(yn * window.innerHeight).toFixed(1);
+
+        dot.style.left = `${xp}px`;
+        dot.style.top = `${yp}px`;
+        dot.classList.remove("shrink");
+        dot.style.display = "flex";
+        void dot.offsetWidth; // restart animation
+        dot.classList.add("shrink");
+        prog.textContent = `${label} ${i + 1} / ${points.length}`;
+
+        const epOn = Date.now();
+        const pfOn = performance.now();
+        await waitMs(CAL_DOT_MS);
+        const epOff = Date.now();
+        const pfOff = performance.now();
+
+        records.push({
+          index: i,
+          x_norm: xn,
+          y_norm: yn,
+          x_px: xp,
+          y_px: yp,
+          epoch_onset_ms: epOn,
+          epoch_offset_ms: epOff,
+          rec_onset_ms: recStartPerf !== null ? +(pfOn - recStartPerf).toFixed(1) : null,
+          rec_offset_ms: recStartPerf !== null ? +(pfOff - recStartPerf).toFixed(1) : null,
+        });
+
+        dot.style.display = "none";
+        await waitMs(CAL_GAP_MS);
+      }
+
+      prog.style.display = "none";
+      return records;
+    }
+
+    async function runCalibration() {
+      const banner = document.getElementById("cal-banner");
+      const goBtn = document.getElementById("btn-cal-go");
+      banner.style.display = "none";
+      goBtn.disabled = true;
+
+      // Update viewport in case user toggled fullscreen before calibration
+      session.viewport = { width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio };
+
+      const calPts = await runDotSequence(CAL_GRID, "Calibration", false);
+      await waitMs(400);
+      const valPts = await runDotSequence(VAL_GRID, "Validation Check", true);
+
+      session.calibration = {
+        completed: true,
+        mode: "9pt_cal_5pt_val",
+        dot_duration_ms: CAL_DOT_MS,
+        settle_ms: CAL_SETTLE_MS,
+        viewport: { ...session.viewport },
+        calibration_points: calPts,
+        validation_points: valPts,
+      };
+
+      goBtn.disabled = false;
+      currentIdx = 0;
+      runNextTrial();
+    }
+
     document.getElementById("btn-begin").addEventListener("click", () => {
       currentIdx = 0;
+      startRecording();
+      const banner = document.getElementById("cal-banner");
+      banner.style.display = "block";
+      document.getElementById("cal-dot").style.display = "none";
+      document.getElementById("cal-progress").style.display = "none";
+      show("screen-calibration");
+    });
+
+    document.getElementById("btn-cal-go").addEventListener("click", () => {
+      runCalibration();
+    });
+
+    document.getElementById("btn-skip-cal").addEventListener("click", () => {
+      session.calibration = { completed: false, mode: "skipped" };
+      currentIdx = 0;
+      startRecording();
       runNextTrial();
     });
 
@@ -715,6 +1076,8 @@
               stim_offset_epoch_ms: offsetEpoch,
               fix_duration_actual_ms: +(onsetPerf - fixStartPerf).toFixed(1),
               stim_duration_actual_ms: +(offsetPerf - onsetPerf).toFixed(1),
+              rec_onset_ms: recStartPerf !== null ? +(onsetPerf - recStartPerf).toFixed(1) : null,
+              rec_offset_ms: recStartPerf !== null ? +(offsetPerf - recStartPerf).toFixed(1) : null,
               stim_rect_px: stimRect
             });
           }, session.exposure_ms);
@@ -752,11 +1115,14 @@
       show("screen-q");
     }
 
-    function finishSession() {
+    async function finishSession() {
       session.session_end_iso = new Date().toISOString();
+      const videoBtn = document.getElementById("btn-dl-video");
+      videoBtn.style.display = "none";
+
       const correct = session.trials.filter(t => t.comprehension_correct).length;
       document.getElementById("done-summary").textContent =
-        `Participant ${session.participant_id} (Group ${session.rotation_group}) — Comprehension: ${correct}/${session.trials.length} correct.`;
+        `Participant ${session.participant_id} (Group ${session.rotation_group}) — Comprehension: ${correct}/${session.trials.length} correct. Finalizing recording...`;
 
       document.getElementById("done-tbody").innerHTML = session.trials.map(t => `
         <tr>
@@ -769,17 +1135,40 @@
         </tr>`).join("");
 
       show("screen-done");
+
+      const blob = await stopRecording();
+      if (blob && blob.size > 0) {
+        const mb = (blob.size / (1024 * 1024)).toFixed(1);
+        const durSec = session.recording && session.recording.duration_ms
+          ? ` (${(session.recording.duration_ms / 1000).toFixed(1)}s)` : "";
+        document.getElementById("done-summary").textContent =
+          `Participant ${session.participant_id} (Group ${session.rotation_group}) — Comprehension: ${correct}/${session.trials.length} correct. Video saved: ${mb} MB${durSec}.`;
+        videoBtn.style.display = "inline-block";
+        downloadBlob(recordedFilename, blob);
+      } else {
+        document.getElementById("done-summary").textContent =
+          `Participant ${session.participant_id} (Group ${session.rotation_group}) — Comprehension: ${correct}/${session.trials.length} correct.`;
+      }
     }
 
-    function download(name, text, type) {
-      const blob = new Blob([text], { type });
+    function downloadBlob(name, blob) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = name;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+
+    function download(name, text, type) {
+      downloadBlob(name, new Blob([text], { type }));
+    }
+
+    document.getElementById("btn-dl-video").addEventListener("click", () => {
+      if (recordedBlob && recordedFilename) {
+        downloadBlob(recordedFilename, recordedBlob);
+      }
+    });
 
     document.getElementById("btn-dl-json").addEventListener("click", () => {
       download(`${session.participant_id}_g${session.rotation_group}_session.json`,
@@ -805,7 +1194,13 @@
                rows.join("\n"), "text/csv");
     });
 
-    document.getElementById("btn-restart").addEventListener("click", () => show("screen-intake"));
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      stopRecording();
+      recordedChunks = [];
+      recordedBlob = null;
+      document.getElementById("btn-dl-video").style.display = "none";
+      show("screen-intake");
+    });
   </script>
 </body>
 </html>

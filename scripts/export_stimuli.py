@@ -1,5 +1,5 @@
 """
-Batch-export all 32 PRS09 stimuli (8 ads x 2 languages x 2 layouts):
+Batch-export all 32 Attention Prediction Transfer Across Languages stimuli (8 ads x 2 languages x 2 layouts):
   - stimuli/png/{ad_id}_{lang}_{layout}.png      (exact logical canvas px)
   - stimuli/aoi/{ad_id}_{lang}_{layout}_aoi.json (rendered bbox, area_frac, chars, words, lines)
   - stimuli/qc_summary.csv                       (region-level EN vs IT comparison)
