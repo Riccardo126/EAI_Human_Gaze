@@ -112,7 +112,20 @@ and then automatically invokes `scripts/analyze_gaze.py` to produce `experiment/
    !pip install -q opencv-python numpy
    !pip install -q git+https://github.com/Ahmednull/L2CS-Net.git
    ```
-3. Mount Google Drive (or upload files directly) so `scripts/`, `stimuli/aoi/`, `recordings/`, and the downloaded **`L2CSNet_gaze360.pkl`** weights (from the [L2CS-Net README](https://github.com/Ahmednull/L2CS-Net)) are accessible.
+3. Upload the files into Colab's `/content/` folder using this structure (or mount Google Drive with the same layout):
+   ```text
+   /content/                        # main exposed folder
+   ├── L2CSNet_gaze360.pkl          # Downloaded from the L2CS-Net README
+   ├── recordings/
+   │   ├── P01_g0_session.json
+   │   ├── P01_g0_trials.csv
+   │   └── P01_g0_video.webm
+   ├── scripts/
+   │   ├── analyze_gaze.py
+   │   └── process_sessions.py
+   ├── stimuli/
+   │   └── aoi/                      # All 32 *_aoi.json files
+   ```
 4. Run the pipeline:
    ```python
    !python3 scripts/process_sessions.py \
