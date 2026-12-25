@@ -82,6 +82,9 @@
     button.secondary:hover { background: rgba(255,255,255,0.14); }
 
     /* Fixation cross */
+    #screen-fix {
+      cursor: none;
+    }
     .fixation {
       font-size: 56px;
       font-weight: 300;
@@ -93,10 +96,12 @@
     #screen-stim {
       background: #808080;
       padding: 0;
+      cursor: none;
     }
     #stim-img {
-      max-height: 92vh;
-      max-width: 92vw;
+      height: 96vh;
+      width: auto;
+      max-width: 96vw;
       box-shadow: 0 10px 40px rgba(0,0,0,0.35);
       display: block;
     }
@@ -382,7 +387,7 @@
         </div>
         <div class="field">
           <label for="fix-ms">Fixation Cross Duration (ms)</label>
-          <input id="fix-ms" type="number" min="300" max="5000" step="100" value="1000">
+          <input id="fix-ms" type="number" min="300" max="5000" step="100" value="1500">
         </div>
       </div>
 
@@ -878,7 +883,7 @@
       const group = autoGroupFromPid(pid);
       document.getElementById("group").value = String(group);
       const exposureMs = parseInt(document.getElementById("exposure-ms").value, 10) || 10000;
-      const fixMs = parseInt(document.getElementById("fix-ms").value, 10) || 1000;
+      const fixMs = parseInt(document.getElementById("fix-ms").value, 10) || 1500;
 
       trials = buildTrials(group);
       document.getElementById("instr-sec").textContent = (exposureMs / 1000).toFixed(1).replace(/\.0$/, "");
@@ -920,9 +925,9 @@
     document.getElementById("btn-back-intake").addEventListener("click", () => show("screen-intake"));
 
     // --- 9-point calibration + 5-point validation ---
-    const CAL_DOT_MS = 1400;
-    const CAL_SETTLE_MS = 400;
-    const CAL_GAP_MS = 200;
+    const CAL_DOT_MS = 2000;
+    const CAL_SETTLE_MS = 500;
+    const CAL_GAP_MS = 250;
     const CAL_GRID = [
       [0.15, 0.15], [0.50, 0.15], [0.85, 0.15],
       [0.15, 0.50], [0.50, 0.50], [0.85, 0.50],
@@ -1043,7 +1048,19 @@
       const imgEl = document.getElementById("stim-img");
       const src = `../stimuli/png/${t.ad_id}_${t.lang}_${t.layout}.png`;
 
-      // Preload image during fixation cross
+      // Preload image during fixation cross & scale to max size preserving aspect ratio
+      imgEl.onload = () => {
+        if (imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+          const scale = Math.min(
+            (window.innerWidth * 0.96) / imgEl.naturalWidth,
+            (window.innerHeight * 0.96) / imgEl.naturalHeight
+          );
+          imgEl.style.width = `${(imgEl.naturalWidth * scale).toFixed(1)}px`;
+          imgEl.style.height = `${(imgEl.naturalHeight * scale).toFixed(1)}px`;
+        }
+      };
+      imgEl.style.width = "";
+      imgEl.style.height = "";
       imgEl.src = src;
       show("screen-fix");
       const fixStartEpoch = Date.now();

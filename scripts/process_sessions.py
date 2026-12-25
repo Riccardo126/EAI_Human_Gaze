@@ -463,7 +463,7 @@ def extract_fixations_from_video(
             fix_key = f"fix_{trial['trial_index']}"
             if drift_correct:
                 # Settled portion of the center fixation cross (+) just before stimulus onset
-                f_on = max(0.0, float(onset_ms) - min(fix_ms_cfg, 650.0))
+                f_on = max(0.0, float(onset_ms) - min(fix_ms_cfg, 1000.0))
                 f_off = max(f_on + 50.0, float(onset_ms) - 50.0)
                 windows.append((fix_key, f_on, f_off))
             trial_keys.append((key, fix_key, trial, float(onset_ms)))
@@ -587,9 +587,13 @@ def extract_fixations_from_video(
                     ffv = standardize_apply(build_cal_features(med_fa, med_fb, cal_model), f_means, f_stds)
                     fx_pred = dot(wx, ffv)
                     fy_pred = dot(wy, ffv)
-                    drift_dx = fx_pred - cx_screen
-                    drift_dy = fy_pred - cy_screen
-                    print(f"    T{t_idx} drift correction: dx={-drift_dx:+.0f}px, dy={-drift_dy:+.0f}px ({len(fix_raw)} fix-cross frames)")
+                    raw_dx = fx_pred - cx_screen
+                    raw_dy = fy_pred - cy_screen
+                    if abs(raw_dx) <= 350.0 and abs(raw_dy) <= 350.0:
+                        drift_dx, drift_dy = raw_dx, raw_dy
+                        print(f"    T{t_idx} drift correction: dx={-drift_dx:+.0f}px, dy={-drift_dy:+.0f}px ({len(fix_raw)} fix-cross frames)")
+                    else:
+                        print(f"    T{t_idx} drift correction SKIPPED (outlier dx={-raw_dx:+.0f}px, dy={-raw_dy:+.0f}px, {len(fix_raw)} fix-cross frames)")
 
             samples = []
             for pos_ms, a, b in raw:
