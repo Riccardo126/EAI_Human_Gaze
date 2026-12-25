@@ -378,7 +378,7 @@
       <div class="grid-2">
         <div class="field">
           <label for="exposure-ms">Exposure Time per Ad (ms)</label>
-          <input id="exposure-ms" type="number" min="1000" max="30000" step="500" value="6000">
+          <input id="exposure-ms" type="number" min="1000" max="30000" step="500" value="10000">
         </div>
         <div class="field">
           <label for="fix-ms">Fixation Cross Duration (ms)</label>
@@ -455,7 +455,7 @@
       </p>
       <ul style="margin:0 0 18px 20px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">
         <li>Before each ad, look at the center cross (<strong>+</strong>).</li>
-        <li>View each ad naturally — it will remain on screen for <strong id="instr-sec">6</strong> seconds.</li>
+        <li>View each ad naturally — it will remain on screen for <strong id="instr-sec">10</strong> seconds.</li>
         <li>After each ad, answer one short multiple-choice question about what you saw.</li>
         <li>Try to keep your head steady during the viewing phase.</li>
       </ul>
@@ -877,7 +877,7 @@
       const pid = document.getElementById("pid").value.trim() || "P01";
       const group = autoGroupFromPid(pid);
       document.getElementById("group").value = String(group);
-      const exposureMs = parseInt(document.getElementById("exposure-ms").value, 10) || 6000;
+      const exposureMs = parseInt(document.getElementById("exposure-ms").value, 10) || 10000;
       const fixMs = parseInt(document.getElementById("fix-ms").value, 10) || 1000;
 
       trials = buildTrials(group);

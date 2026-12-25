@@ -6,6 +6,14 @@ An end-to-end bilingual eye-tracking benchmark investigating whether computation
 
 The study uses **8 magazine advertisements** crossed across **2 languages** (`English`, `Italian`) and **2 layouts** (`matched`, `alt`) = **32 stimuli**, with a counterbalanced 4-group Latin-square design so each participant views every ad **once only**.
 
+The recordings of the partecipants are kept private for privacy concerns, so no experimental data are provided other the ones of the first subject, myself.
+
+### AI Usage
+The 8 ads were extracted from the **AdGaze-3500** dataset but reproducted as closely as possible with **Nano Banana 3**, since the study needed ADs that could have their language and layout altered.
+All needed code was vibe-coded with **Gemini Neon** and **Helium**, to make the focus of the project only the process itself.
+The functionalities were refined with user-guided inspection and interaction, to make sure the project runs as intended.
+Experiments were done manually, but data are not provided for privacy concerns
+
 ---
 
 ## Repository Structure
@@ -75,7 +83,7 @@ Open **`http://localhost:8000/experiment/runner.html`** in Chrome (recommended).
    - Keep head steady during the session (move only eyes).
 5. Click **Looks Good → Instructions**, then **Start Calibration & Experiment**:
    - **9 blue calibration dots** (3×3 grid) + **5 green validation dots** are shown while recording starts automatically.
-   - Each ad is displayed for **6 seconds** preceded by a **1-second center fixation cross (`+`)**, followed by one comprehension question in the same language.
+   - Each ad is displayed for **10 seconds** preceded by a **1-second center fixation cross (`+`)**, followed by one comprehension question in the same language.
 6. On the completion screen, save **all 3 files** into `recordings/`:
    - `PXX_gY_video.webm` *(auto-downloads)*
    - `PXX_gY_session.json` *(click **Download Session JSON**)*
@@ -152,7 +160,7 @@ python scripts/process_sessions.py \
 
 ---
 
-### 3. Evaluate Model Transfer (Section 4)
+### 3. Evaluate Model Transfer
 
 Once `experiment/gaze_metrics.csv` is generated, run:
 
